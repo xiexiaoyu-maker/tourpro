@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>太行山文化旅游 - 游客打卡</title>
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.7;
+            color: #2d3748;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            color: #2d3748;
+            padding: 1.5rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #718096;
+            font-weight: 400;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav ul li {
+            margin: 0 0.5rem;
+        }
+
+        nav ul li a {
+            display: block;
+            padding: 1.2rem 1.2rem;
+            text-decoration: none;
+            color: #4a5568;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+            border-radius: 8px;
+        }
+
+        nav ul li a:hover {
+            color: #667eea;
+            background-color: #f0f4ff;
+            transform: translateY(-2px);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 60%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        h2 {
+            color: white;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid rgba(255, 255, 255, 0.3);
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 打卡模块样式 */
+        .checkin-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .checkin-form,
+        .user-stats {
+            flex: 1;
+            min-width: 320px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .checkin-form:hover,
+        .user-stats:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .checkin-form h3,
+        .user-stats h3,
+        .checkin-upload-section h3,
+        .checkin-history-section h3 {
+            color: #2d3748;
+            margin-bottom: 2rem;
+            font-size: 1.6rem;
+            font-weight: 700;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .checkin-form input,
+        .checkin-form button {
+            display: block;
+            width: 100%;
+            padding: 1.2rem;
+            margin-bottom: 1.5rem;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .checkin-form input {
+            border: 2px solid #e2e8f0;
+            background-color: #f7fafc;
+            color: #2d3748;
+        }
+
+        .checkin-form input::placeholder {
+            color: #a0aec0;
+        }
+
+        .checkin-form input:focus {
+            outline: none;
+            border-color: #667eea;
+            background-color: white;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .checkin-form button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .checkin-form button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .checkin-form button:active {
+            transform: translateY(-1px);
+        }
+
+        /* 用户统计样式 */
+        .points-display {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .user-info {
+            margin-bottom: 1.5rem;
+            color: #718096;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: #f7fafc;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .user-info:hover {
+            transform: translateX(5px);
+            background: #edf2f7;
+        }
+
+        .user-info:last-child {
+            margin-bottom: 0;
+        }
+
+        .user-info span {
+            font-weight: 700;
+            color: #2d3748;
+        }
+
+        /* 打卡上传相关样式 */
+        .checkin-upload-section {
+            margin: 3rem 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .upload-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+            color: #2d3748;
+            font-size: 1.1rem;
+        }
+
+        .form-group input[type="file"] {
+            width: 100%;
+            padding: 1.2rem;
+            border: 2px dashed #cbd5e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            color: #718096;
+            background: #f7fafc;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .form-group input[type="file"]:hover {
+            border-color: #667eea;
+            background: #edf2f7;
+        }
+
+        .form-group input[type="file"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group textarea {
+            width: 100%;
+            padding: 1.2rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            color: #2d3748;
+            background: #f7fafc;
+            resize: vertical;
+            min-height: 120px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group textarea::placeholder {
+            color: #a0aec0;
+        }
+
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            background-color: white;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .upload-btn {
+            display: block;
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        /* 打卡历史样式 */
+        .checkin-history-section {
+            margin: 3rem 0;
+        }
+
+        .checkin-history-section h3 {
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .checkin-history {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .checkin-record {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .checkin-record:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .checkin-media {
+            position: relative;
+            overflow: hidden;
+            height: 220px;
+        }
+
+        .checkin-media img,
+        .checkin-media video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .checkin-record:hover .checkin-media img,
+        .checkin-record:hover .checkin-media video {
+            transform: scale(1.05);
+        }
+
+        .checkin-info {
+            padding: 1.8rem;
+        }
+
+        .checkin-date {
+            color: #667eea;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .checkin-date::before {
+            content: '📅';
+            margin-right: 0.5rem;
+        }
+
+        .checkin-comment {
+            color: #4a5568;
+            line-height: 1.7;
+            font-size: 1rem;
+            background: #f7fafc;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .no-history {
+            text-align: center;
+            color: white;
+            padding: 4rem;
+            font-size: 1.2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+        }
+
+        /* 通知提示样式 */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1.5rem 2.5rem;
+            border-radius: 12px;
+            color: white;
+            font-weight: 700;
+            z-index: 10000;
+            animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .notification.success {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+        }
+
+        .notification.error {
+            background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+
+
+
+            nav ul li {
+                margin: 0 0.2rem;
+            }
+
+            nav ul li a {
+                padding: 1rem 0.8rem;
+                font-size: 0.95rem;
+            }
+
+            .checkin-section {
+                flex-direction: column;
+            }
+
+            .checkin-form,
+            .user-stats {
+                width: 100%;
+                padding: 2rem;
+            }
+
+            .points-display {
+                font-size: 3.5rem;
+            }
+
+            .checkin-upload-section {
+                padding: 2rem;
+            }
+
+            .checkin-history {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav ul li {
+                width: 100%;
+                text-align: center;
+            }
+
+            nav ul li a {
+                width: 100%;
+                padding: 1rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .checkin-form,
+            .user-stats,
+            .checkin-upload-section {
+                padding: 1.5rem;
+            }
+
+            .checkin-history {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>太行山文化旅游</h1>
+        <p>探索太行之美，感受文化之韵</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="attractions.html">景点介绍</a></li>
+            <li><a href="culture.html">太行文化</a></li>
+            <li><a href="checkin.html">游客打卡</a></li>
+            <li><a href="routes.html">旅游路线</a></li>
+            <li><a href="restaurants.html">饭店推荐</a></li>
+            <li><a href="culture-products.html">文创产品</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h2>游客打卡</h2>
+
+        <div class="checkin-section">
+            <div class="checkin-form">
+                <h3>打卡获取积分</h3>
+                <input type="text" id="checkinName" placeholder="请输入您的姓名" required>
+                <input type="text" id="checkinLocation" placeholder="请输入打卡地点" required>
+                <button onclick="checkIn()">立即打卡</button>
+            </div>
+            
+            <div class="user-stats">
+                <h3>我的积分</h3>
+                <div class="points-display" id="pointsDisplay">0</div>
+                <div class="user-info">累计打卡次数: <span id="checkinCount">0</span></div>
+                <div class="user-info">最近打卡: <span id="lastCheckin">从未打卡</span></div>
+                <div class="user-info">用户姓名: <span id="userName">未设置</span></div>
+            </div>
+        </div>
+
+        <!-- 打卡照片/视频上传和评论 -->
+        <div class="checkin-upload-section">
+            <h3>分享你的打卡</h3>
+            <div class="upload-form">
+                <div class="form-group">
+                    <label for="checkin-file">上传照片或视频：</label>
+                    <input type="file" id="checkin-file" accept="image/*,video/*">
+                </div>
+                <div class="form-group">
+                    <label for="checkin-comment">评论：</label>
+                    <textarea id="checkin-comment" rows="4" placeholder="分享你的打卡体验..."></textarea>
+                </div>
+                <button class="upload-btn" onclick="uploadCheckin()">分享</button>
+            </div>
+        </div>
+        
+        <!-- 打卡历史 -->
+        <div class="checkin-history-section">
+            <h3>我的打卡历史</h3>
+            <div class="checkin-history" id="checkinHistory">
+                <!-- 动态生成打卡历史 -->
+            </div>
+        </div>
+    </div>
+
+
+
+    <script>
+        // API地址配置
+        const API_BASE_URL = 'http://localhost:3000/api';
+        
+        // 用户数据
+        let userData = {
+            id: null,
+            name: "",
+            points: 0,
+            checkinCount: 0,
+            lastCheckin: "从未打卡"
+        };
+
+        // 打卡历史数据
+        let checkinHistory = [];
+
+        // 初始化页面
+        function init() {
+            // 从localStorage获取用户信息（如果有）
+            const savedUserId = localStorage.getItem('taihangUserId');
+            if (savedUserId) {
+                userData.id = parseInt(savedUserId);
+                loadUserDataFromAPI();
+                loadCheckinHistoryFromAPI();
+            } else {
+                updateUserStats();
+                renderCheckinHistory();
+            }
+        }
+
+        // 从API加载用户数据
+        async function loadUserDataFromAPI() {
+            if (!userData.id) return;
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/users/${userData.id}/stats`);
+                if (response.ok) {
+                    const data = await response.json();
+                    userData = {
+                        id: userData.id,
+                        name: data.name,
+                        points: data.points,
+                        checkinCount: data.checkinCount,
+                        lastCheckin: data.lastCheckin || "从未打卡"
+                    };
+                    updateUserStats();
+                }
+            } catch (error) {
+                console.error('Failed to load user data:', error);
+            }
+        }
+
+        // 从API加载打卡历史
+        async function loadCheckinHistoryFromAPI() {
+            if (!userData.id) return;
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/users/${userData.id}/checkins`);
+                if (response.ok) {
+                    checkinHistory = await response.json();
+                    renderCheckinHistory();
+                }
+            } catch (error) {
+                console.error('Failed to load checkin history:', error);
+            }
+        }
+
+        // 渲染打卡历史
+        function renderCheckinHistory() {
+            const historyContainer = document.getElementById('checkinHistory');
+            
+            if (checkinHistory.length === 0) {
+                historyContainer.innerHTML = '<div class="no-history">暂无打卡记录</div>';
+                return;
+            }
+            
+            historyContainer.innerHTML = checkinHistory.map(record => {
+                // 如果有媒体文件，显示媒体，否则显示默认图片
+                let mediaElement = '';
+                if (record.file_path) {
+                    const mediaUrl = `${API_BASE_URL}${record.file_path}`;
+                    mediaElement = record.file_type === 'image' 
+                        ? `<img src="${mediaUrl}" alt="${record.file_name}">`
+                        : `<video controls src="${mediaUrl}"></video>`;
+                } else {
+                    mediaElement = `<div style="width: 100%; height: 220px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">📸</div>`;
+                }
+                
+                return `
+                    <div class="checkin-record">
+                        <div class="checkin-media">
+                            ${mediaElement}
+                        </div>
+                        <div class="checkin-info">
+                            <div class="checkin-date">${new Date(record.created_at).toLocaleString()}</div>
+                            <div class="checkin-comment">${record.comment || '暂无评论'}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 上传打卡照片/视频
+        async function uploadCheckin() {
+            const fileInput = document.getElementById('checkin-file');
+            const commentInput = document.getElementById('checkin-comment');
+            
+            if (!fileInput.files[0]) {
+                showNotification('请选择要上传的照片或视频！', 'error');
+                return;
+            }
+
+            if (!userData.id) {
+                showNotification('请先完成打卡，获取用户ID！', 'error');
+                return;
+            }
+
+            const file = fileInput.files[0];
+            const comment = commentInput.value;
+            
+            // 创建FormData对象
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('comment', comment);
+            
+            try {
+                // 获取用户最近的打卡记录ID
+                const checkinsResponse = await fetch(`${API_BASE_URL}/users/${userData.id}/checkins`);
+                if (!checkinsResponse.ok) {
+                    throw new Error('Failed to get checkins');
+                }
+                
+                const checkins = await checkinsResponse.json();
+                if (checkins.length === 0) {
+                    showNotification('请先完成打卡，然后再上传媒体！', 'error');
+                    return;
+                }
+                
+                const latestCheckinId = checkins[0].id;
+                
+                // 上传媒体
+                const response = await fetch(`${API_BASE_URL}/checkins/${latestCheckinId}/media`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    showNotification(data.message, 'success');
+                    
+                    // 清空表单
+                    fileInput.value = '';
+                    commentInput.value = '';
+                    
+                    // 重新加载打卡历史
+                    loadCheckinHistoryFromAPI();
+                } else {
+                    throw new Error('Failed to upload media');
+                }
+            } catch (error) {
+                console.error('Failed to upload checkin:', error);
+                showNotification('上传失败，请稍后重试！', 'error');
+            }
+        }
+
+        // 打卡功能
+        async function checkIn() {
+            const name = document.getElementById('checkinName').value;
+            const location = document.getElementById('checkinLocation').value;
+            
+            if (!name || !location) {
+                showNotification('请填写完整信息', 'error');
+                return;
+            }
+
+            try {
+                // 调用打卡API
+                const response = await fetch(`${API_BASE_URL}/checkins`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ name, location })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    
+                    // 更新用户数据
+                    userData = {
+                        id: data.user.id,
+                        name: data.user.name,
+                        points: data.user.points,
+                        checkinCount: data.user.checkin_count,
+                        lastCheckin: data.user.last_checkin
+                    };
+                    
+                    // 保存用户ID到localStorage
+                    localStorage.setItem('taihangUserId', userData.id);
+                    
+                    // 更新界面
+                    updateUserStats();
+                    
+                    // 重新加载打卡历史
+                    loadCheckinHistoryFromAPI();
+                    
+                    // 显示成功消息
+                    showNotification(data.message, 'success');
+                    
+                    // 清空表单
+                    document.getElementById('checkinName').value = '';
+                    document.getElementById('checkinLocation').value = '';
+                } else {
+                    throw new Error('Check-in failed');
+                }
+            } catch (error) {
+                console.error('Failed to check in:', error);
+                showNotification('打卡失败，请稍后重试！', 'error');
+            }
+        }
+
+        // 更新用户统计信息
+        function updateUserStats() {
+            document.getElementById('pointsDisplay').textContent = userData.points;
+            document.getElementById('checkinCount').textContent = userData.checkinCount;
+            document.getElementById('lastCheckin').textContent = userData.lastCheckin || '从未打卡';
+            document.getElementById('userName').textContent = userData.name || '未设置';
+        }
+
+        // 显示通知
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            // 3秒后自动移除通知
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

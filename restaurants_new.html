@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>太行山文化旅游 - 饭店推荐</title>
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        /* 头部样式 */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* 导航栏样式 */
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            margin: 0 0.8rem;
+            position: relative;
+        }
+
+        nav ul li a {
+            display: block;
+            padding: 1rem 0.5rem;
+            text-decoration: none;
+            color: #333;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        nav ul li a:hover {
+            color: #667eea;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background-color: #667eea;
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* 容器样式 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e0e0e0;
+            text-align: center;
+        }
+
+        /* 饭店列表样式 */
+        .restaurants-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .restaurant-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .restaurant-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .restaurant-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        .restaurant-image {
+            width: 100%;
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.3s ease;
+        }
+
+        .restaurant-card:hover .restaurant-image {
+            transform: scale(1.05);
+        }
+
+        .restaurant-content {
+            padding: 1.5rem;
+        }
+
+        .restaurant-name {
+            color: #667eea;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .restaurant-rating {
+            color: #ff9800;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .restaurant-rating::before {
+            content: "⭐⭐⭐⭐⭐";
+            letter-spacing: -2px;
+        }
+
+        .restaurant-info {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .restaurant-location::before {
+            content: "📍";
+            margin-right: 0.5rem;
+        }
+
+        .restaurant-price::before {
+            content: "💰";
+            margin-right: 0.5rem;
+        }
+
+        .restaurant-features {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .feature-tag {
+            background-color: #e3f2fd;
+            color: #1976d2;
+            padding: 0.2rem 0.8rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .restaurant-dishes {
+            margin-bottom: 1rem;
+        }
+
+        .restaurant-dishes h4 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .restaurant-dishes ul {
+            list-style: none;
+            color: #666;
+        }
+
+        .restaurant-dishes li {
+            margin-bottom: 0.3rem;
+            padding-left: 1.2rem;
+            position: relative;
+        }
+
+        .restaurant-dishes li::before {
+            content: "🍽️";
+            position: absolute;
+            left: 0;
+        }
+
+        .view-details-btn {
+            display: block;
+            width: 100%;
+            padding: 0.8rem;
+            background-color: #667eea;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+            font-weight: 500;
+        }
+
+        .view-details-btn:hover {
+            background-color: #5a6fd8;
+        }
+
+        /* 饭店详情模态框 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            overflow: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 800px;
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-header .restaurant-image {
+            height: 300px;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .modal-header h3 {
+            color: #667eea;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .modal-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-section h4 {
+            color: #333;
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 0.3rem;
+        }
+
+        .modal-section p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .modal-section ul {
+            color: #666;
+            padding-left: 1.5rem;
+        }
+
+        .modal-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-dish-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .modal-dish-item {
+            text-align: center;
+        }
+
+        .modal-dish-image {
+            width: 100%;
+            height: 120px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-dish-name {
+            color: #333;
+            font-weight: 500;
+        }
+
+        .modal-dish-price {
+            color: #ff6b6b;
+            font-size: 0.9rem;
+        }
+
+        .modal-footer {
+            text-align: center;
+        }
+
+        .reserve-btn {
+            background-color: #4ecdc4;
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: background-color 0.3s;
+        }
+
+        .reserve-btn:hover {
+            background-color: #45b7aa;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            nav ul li {
+                margin: 0 0.3rem;
+            }
+
+            nav ul li a {
+                padding: 0.8rem 0.5rem;
+            }
+
+            .modal-body {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-header .restaurant-image {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>太行山文化旅游</h1>
+        <p>探索太行之美，感受文化之韵</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="attractions.html">景点介绍</a></li>
+            <li><a href="culture.html">太行文化</a></li>
+            <li><a href="checkin.html">游客打卡</a></li>
+            <li><a href="routes.html">旅游路线</a></li>
+            <li><a href="restaurants.html">饭店推荐</a></li>
+            <li><a href="culture-products.html">文创产品</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h2>饭店农家乐推荐</h2>
+        <div class="restaurants-list" id="restaurantsList">
+            <!-- 动态生成饭店卡片 -->
+        </div>
+    </div>
+
+    <!-- 饭店详情模态框 -->
+    <div id="restaurantModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div class="modal-header" id="modalHeader">
+                <!-- 动态生成饭店详情头部 -->
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- 动态生成饭店详情内容 -->
+            </div>
+            <div class="modal-footer">
+                <button class="reserve-btn" onclick="reserveTable()">立即预订</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 饭店数据（从农家乐.docx提取）
+        const restaurants = [
+            {
+                id: 1,
+                name: "八里沟纳山纳水民宿",
+                rating: 4.8,
+                location: "新乡市辉县市八里沟景区二道门右转50米2号",
+                price: "人均 80 元",
+                features: ["景区核心位置", "可容纳百人", "会议室", "网红浅滩旁"],
+                dishes: ["农家菜", "有机蔬菜", "特色面食"],
+                image: "images/restaurant_image_4.jpeg",
+                description: "位于八里沟景区核心位置，步行2分钟可到网红浅滩。民宿可提供百人同时用餐，还设有会议室。",
+                openingHours: "07:00 - 22:00",
+                contact: "13598604122、13781913477",
+                specialDishes: [
+                    { name: "农家炖鸡", price: "￥98/份", image: "images/restaurant_image_4.jpeg" },
+                    { name: "有机蔬菜拼盘", price: "￥48/份", image: "images/restaurant_image_4.jpeg" },
+                    { name: "特色手工面", price: "￥20/份", image: "images/restaurant_image_4.jpeg" }
+                ],
+                capacity: "可容纳 100 人同时用餐",
+                amenities: ["免费停车场", "会议室", "免费 WiFi", "24小时热水"]
+            },
+            {
+                id: 2,
+                name: "八里沟朝阳山庄",
+                rating: 4.6,
+                location: "新乡市辉县市八里沟景区入口附近",
+                price: "人均 70 元",
+                features: ["热情服务", "饭菜量大", "温馨舒适"],
+                dishes: ["农家菜", "山野菜", "特色炖菜"],
+                image: "images/restaurant_image_3.jpeg",
+                description: "距离八里沟景区入口较近，老板娘热情，会为客人提供云南白药喷雾剂等物品。客房布置温馨舒适，饭菜量大份足。",
+                openingHours: "07:30 - 21:30",
+                contact: "13938713450",
+                specialDishes: [
+                    { name: "大锅炖菜", price: "￥78/份", image: "images/restaurant_image_3.jpeg" },
+                    { name: "山野菜炒鸡蛋", price: "￥38/份", image: "images/restaurant_image_3.jpeg" },
+                    { name: "手工馒头", price: "￥10/份", image: "images/restaurant_image_3.jpeg" }
+                ],
+                capacity: "可容纳 60 人同时用餐",
+                amenities: ["免费停车场", "免费 WiFi", "24小时热水"]
+            },
+            {
+                id: 3,
+                name: "花筑・南太行迎宾楼",
+                rating: 4.9,
+                location: "新乡市辉县市八里沟景区游客服务中心旁",
+                price: "人均 120 元",
+                features: ["无边泳池", "儿童泳池", "loft观星房", "全景露台"],
+                dishes: ["融合菜", "农家菜", "特色甜点"],
+                image: "images/restaurant_image_2.jpeg",
+                description: "在八里沟景区游客服务中心大楼旁，步行到景区检票口仅需2分钟。民宿设有无边泳池、儿童泳池，部分房间有loft观星房和全景露台，还提供伴手礼。",
+                openingHours: "08:00 - 22:30",
+                contact: "0373-6668888",
+                specialDishes: [
+                    { name: "南太行特色鸡", price: "￥128/份", image: "images/restaurant_image_2.jpeg" },
+                    { name: "创意融合菜", price: "￥68/份", image: "images/restaurant_image_2.jpeg" },
+                    { name: "特色甜点", price: "￥38/份", image: "images/restaurant_image_2.jpeg" }
+                ],
+                capacity: "可容纳 80 人同时用餐",
+                amenities: ["无边泳池", "儿童泳池", "免费停车场", "免费 WiFi", "伴手礼"]
+            },
+            {
+                id: 4,
+                name: "云台山农家小院",
+                rating: 4.5,
+                location: "焦作市修武县云台山后黑石岭5街3号",
+                price: "人均 60 元",
+                features: ["农家小院", "地道美食", "环境清幽"],
+                dishes: ["云台山特色菜", "农家炖菜", "手工面食"],
+                image: "images/restaurant_image_4.jpeg",
+                description: "位于修武县云台山后黑石岭5街3号，提供地道的农家菜肴和舒适的住宿环境。",
+                openingHours: "07:00 - 22:00",
+                contact: "13800138000",
+                specialDishes: [
+                    { name: "云台山炖鸡", price: "￥88/份", image: "images/restaurant_image_4.jpeg" },
+                    { name: "农家烩菜", price: "￥58/份", image: "images/restaurant_image_4.jpeg" },
+                    { name: "手工面条", price: "￥15/份", image: "images/restaurant_image_4.jpeg" }
+                ],
+                capacity: "可容纳 50 人同时用餐",
+                amenities: ["免费停车场", "免费 WiFi", "24小时热水"]
+            },
+            {
+                id: 5,
+                name: "满意人家农家乐",
+                rating: 4.7,
+                location: "焦作市修武县峰林峡青龙峡停车场附近",
+                price: "人均 55 元",
+                features: ["价格亲民", "地道农家菜", "位置便利"],
+                dishes: ["农家菜", "山野菜", "特色炒菜"],
+                image: "images/restaurant_image_5.jpeg",
+                description: "在峰林峡青龙峡停车场附近，价格亲民，能让游客体验地道农家菜肴。",
+                openingHours: "07:30 - 21:30",
+                contact: "13900139000",
+                specialDishes: [
+                    { name: "满意炖鸡", price: "￥78/份", image: "images/restaurant_image_5.jpeg" },
+                    { name: "山野菜拼盘", price: "￥38/份", image: "images/restaurant_image_5.jpeg" },
+                    { name: "农家炒菜", price: "￥48/份", image: "images/restaurant_image_5.jpeg" }
+                ],
+                capacity: "可容纳 70 人同时用餐",
+                amenities: ["免费停车场", "免费 WiFi"]
+            },
+            {
+                id: 6,
+                name: "云端觅境民宿",
+                rating: 4.9,
+                location: "焦作市修武县云台山镇岸上村茶棚掌7号",
+                price: "人均 150 元",
+                features: ["270°观山", "网红浴缸", "巨幕投影", "顶楼泳池"],
+                dishes: ["融合菜", "精致农家菜", "特色饮品"],
+                image: "images/restaurant_image_6.jpeg",
+                description: "位于云台山镇岸上村茶棚掌7号，有270°观山房型，配备网红浴缸、巨幕投影等，顶楼有泳池和天空之境，公区设施丰富。",
+                openingHours: "08:00 - 23:00",
+                contact: "0391-7778888",
+                specialDishes: [
+                    { name: "精致农家宴", price: "￥168/份", image: "images/restaurant_image_6.jpeg" },
+                    { name: "特色饮品", price: "￥38/杯", image: "images/restaurant_image_6.jpeg" },
+                    { name: "创意甜点", price: "￥48/份", image: "images/restaurant_image_6.jpeg" }
+                ],
+                capacity: "可容纳 60 人同时用餐",
+                amenities: ["270°观山房型", "网红浴缸", "巨幕投影", "顶楼泳池", "天空之境", "免费 WiFi"]
+            },
+            {
+                id: 7,
+                name: "林州绿色农家（石板岩小镇店）",
+                rating: 4.7,
+                location: "安阳市林州市石板岩核桃坪文化路29号",
+                price: "人均 65 元",
+                features: ["桃花谷景区旁", "地道农家菜", "多种活动区域"],
+                dishes: ["林州特色菜", "石板岩农家菜", "山野菜"],
+                image: "images/restaurant_image_7.jpeg",
+                description: "位于石板岩核桃坪文化路29号，与桃花谷景区毗邻。这里提供地道可口的农家饭菜和停车场，还有各类活动区域。",
+                openingHours: "07:30 - 22:00",
+                contact: "13598604122",
+                specialDishes: [
+                    { name: "林州大烩菜", price: "￥58/份", image: "images/restaurant_image_7.jpeg" },
+                    { name: "石板岩炖鸡", price: "￥88/份", image: "images/restaurant_image_7.jpeg" },
+                    { name: "山野菜汤", price: "￥28/份", image: "images/restaurant_image_7.jpeg" }
+                ],
+                capacity: "可容纳 80 人同时用餐",
+                amenities: ["免费停车场", "活动区域", "免费 WiFi", "24小时热水"]
+            },
+            {
+                id: 8,
+                name: "驿旅阳光农家",
+                rating: 4.6,
+                location: "安阳市林州市石板岩镇沙岸村圣相北路48号",
+                price: "人均 70 元",
+                features: ["太行大峡谷景区内", "多种房型", "设施齐全"],
+                dishes: ["农家菜", "特色炒菜", "手工面食"],
+                image: "images/restaurant_image_8.jpeg",
+                description: "地处太行大峡谷景区，位于石板岩镇沙岸村圣相北路48号，距离仙台山景区很近。农家拥有多种房型，设施齐全，还提供地道的农家菜肴。",
+                openingHours: "07:00 - 21:30",
+                contact: "13938713450",
+                specialDishes: [
+                    { name: "阳光炖鸡", price: "￥98/份", image: "images/restaurant_image_8.jpeg" },
+                    { name: "特色炒菜", price: "￥48/份", image: "images/restaurant_image_8.jpeg" },
+                    { name: "手工水饺", price: "￥25/份", image: "images/restaurant_image_8.jpeg" }
+                ],
+                capacity: "可容纳 70 人同时用餐",
+                amenities: ["免费停车场", "多种房型", "免费 WiFi", "24小时热水"]
+            },
+            {
+                id: 9,
+                name: "福源农庄",
+                rating: 4.5,
+                location: "鹤壁市淇县云梦山景区附近",
+                price: "人均 60 元",
+                features: ["群山环抱", "绿树成荫", "旅游观光", "休闲娱乐"],
+                dishes: ["农家菜", "山野菜", "特色烧烤"],
+                image: "images/restaurant_image_9.jpeg",
+                description: "紧邻云梦山景区，群山环抱，绿树成荫。农庄集旅游观光、休闲娱乐、餐饮住宿于一体，还设有采摘体验区、农耕文化展示区等。",
+                openingHours: "08:00 - 22:00",
+                contact: "13598604122",
+                specialDishes: [
+                    { name: "农庄烤全羊", price: "￥888/只", image: "images/restaurant_image_9.jpeg" },
+                    { name: "山野菜拼盘", price: "￥38/份", image: "images/restaurant_image_9.jpeg" },
+                    { name: "农家炖菜", price: "￥68/份", image: "images/restaurant_image_9.jpeg" }
+                ],
+                capacity: "可容纳 120 人同时用餐",
+                amenities: ["免费停车场", "采摘体验区", "农耕文化展示区", "烧烤区", "免费 WiFi"]
+            },
+            {
+                id: 10,
+                name: "灵山归朝歌旅居民宿",
+                rating: 4.8,
+                location: "鹤壁市淇县灵山街道办事处西南30米",
+                price: "人均 100 元",
+                features: ["庭院式装修", "贴心服务", "温馨舒适", "云梦山景区旁"],
+                dishes: ["精致农家菜", "朝歌特色菜", "创意融合菜"],
+                image: "images/restaurant_image_10.jpeg",
+                description: "位于淇县灵山街道办事处西南30米，紧邻云梦山景区。民宿为庭院式装修风格，提供贴心服务，能让游客感受到家的温馨。",
+                openingHours: "07:30 - 22:30",
+                contact: "0392-6668888",
+                specialDishes: [
+                    { name: "朝歌特色宴", price: "￥198/份", image: "images/restaurant_image_10.jpeg" },
+                    { name: "精致农家菜", price: "￥88/份", image: "images/restaurant_image_10.jpeg" },
+                    { name: "创意融合菜", price: "￥58/份", image: "images/restaurant_image_10.jpeg" }
+                ],
+                capacity: "可容纳 50 人同时用餐",
+                amenities: ["庭院式装修", "免费停车场", "免费 WiFi", "24小时热水"]
+            }
+        ];
+
+        // 当前选中的饭店
+        let selectedRestaurant = null;
+
+        // 初始化页面
+        function init() {
+            renderRestaurants();
+        }
+
+        // 渲染饭店卡片
+        function renderRestaurants() {
+            const restaurantsList = document.getElementById('restaurantsList');
+            restaurantsList.innerHTML = restaurants.map(restaurant => `
+                <div class="restaurant-card" onclick="openModal(${restaurant.id})">
+                    <div class="restaurant-image" style="background-image: url('${restaurant.image}');"></div>
+                    <div class="restaurant-content">
+                        <div class="restaurant-name">${restaurant.name}</div>
+                        <div class="restaurant-rating" style="width: ${restaurant.rating * 20}%; overflow: hidden;"></div>
+                        <div class="restaurant-info">
+                            <div class="restaurant-location">${restaurant.location}</div>
+                            <div class="restaurant-price">${restaurant.price}</div>
+                        </div>
+                        <div class="restaurant-features">
+                            ${restaurant.features.map(feature => `<span class="feature-tag">${feature}</span>`).join('')}
+                        </div>
+                        <div class="restaurant-dishes">
+                            <h4>推荐菜品</h4>
+                            <ul>
+                                ${restaurant.dishes.map(dish => `<li>${dish}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <a href="#" class="view-details-btn" onclick="event.stopPropagation(); openModal(${restaurant.id})">查看详情</a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 打开饭店详情模态框
+        function openModal(restaurantId) {
+            selectedRestaurant = restaurants.find(restaurant => restaurant.id === restaurantId);
+            if (!selectedRestaurant) return;
+
+            // 更新模态框内容
+            const modalHeader = document.getElementById('modalHeader');
+            modalHeader.innerHTML = `
+                <div class="restaurant-image" style="background-image: url('${selectedRestaurant.image}');"></div>
+                <h3>${selectedRestaurant.name}</h3>
+                <div class="restaurant-rating" style="width: ${selectedRestaurant.rating * 20}%; overflow: hidden;"></div>
+                <div class="restaurant-info">
+                    <div class="restaurant-location">${selectedRestaurant.location}</div>
+                    <div class="restaurant-price">${selectedRestaurant.price}</div>
+                </div>
+            `;
+
+            const modalBody = document.getElementById('modalBody');
+            modalBody.innerHTML = `
+                <div>
+                    <div class="modal-section">
+                        <h4>餐厅介绍</h4>
+                        <p>${selectedRestaurant.description}</p>
+                    </div>
+                    <div class="modal-section">
+                        <h4>特色菜品</h4>
+                        <div class="modal-dish-list">
+                            ${selectedRestaurant.specialDishes.map(dish => `
+                                <div class="modal-dish-item">
+                                    <div class="modal-dish-image" style="background-image: url('${dish.image}');"></div>
+                                    <div class="modal-dish-name">${dish.name}</div>
+                                    <div class="modal-dish-price">${dish.price}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="modal-section">
+                        <h4>餐厅信息</h4>
+                        <p><strong>营业时间:</strong> ${selectedRestaurant.openingHours}</p>
+                        <p><strong>联系方式:</strong> ${selectedRestaurant.contact}</p>
+                        <p><strong>容量:</strong> ${selectedRestaurant.capacity}</p>
+                    </div>
+                    <div class="modal-section">
+                        <h4>设施服务</h4>
+                        <ul>
+                            ${selectedRestaurant.amenities.map(amenity => `<li>${amenity}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="modal-section">
+                        <h4>餐厅特色</h4>
+                        <ul>
+                            ${selectedRestaurant.features.map(feature => `<li>${feature}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+
+            // 显示模态框
+            document.getElementById('restaurantModal').style.display = 'block';
+        }
+
+        // 关闭模态框
+        function closeModal() {
+            document.getElementById('restaurantModal').style.display = 'none';
+            selectedRestaurant = null;
+        }
+
+        // 预订餐桌
+        function reserveTable() {
+            if (!selectedRestaurant) return;
+            alert(`您已成功预订 ${selectedRestaurant.name}！我们将尽快与您联系确认预订信息。`);
+            closeModal();
+        }
+
+        // 点击模态框外部关闭
+        window.onclick = function(event) {
+            const modal = document.getElementById('restaurantModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

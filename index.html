@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>太行山文化旅游 - 首页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav ul li {
+            margin: 0 0.8rem;
+        }
+
+        nav ul li a {
+            display: block;
+            padding: 1.2rem 1rem;
+            text-decoration: none;
+            color: #555;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: #667eea;
+            background-color: #f0f4ff;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #667eea;
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 2rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 3px solid #e3f2fd;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        /* 轮播图样式 */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .carousel-slide {
+            display: none;
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .carousel-slide.active {
+            display: block;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .carousel-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .carousel-content h2 {
+            color: white;
+            border-bottom: none;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .carousel-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        /* 轮播控制按钮 */
+        .carousel-controls {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            padding: 0 2rem;
+            z-index: 10;
+        }
+
+        .carousel-btn {
+            background-color: rgba(255, 255, 255, 0.3);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-btn:hover {
+            background-color: rgba(255, 255, 255, 0.6);
+            color: #333;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-section h2 {
+            color: white;
+            border-bottom: none;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-section p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a4090 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* 模块导航样式 */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .module-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .module-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .module-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .module-image {
+            width: 100%;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.3s ease;
+        }
+
+        .module-card:hover .module-image {
+            transform: scale(1.05);
+        }
+
+        .module-content {
+            padding: 2rem 1.5rem;
+        }
+
+        .module-content h3 {
+            color: #333;
+            margin-bottom: 1.2rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .module-content p {
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .module-btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            font-size: 0.95rem;
+        }
+
+        .module-btn:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a4090 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        footer {
+            background: linear-gradient(135deg, #333 0%, #555 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+            border-radius: 20px 20px 0 0;
+        }
+
+        footer p {
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .hero-section {
+                padding: 3.5rem 1.5rem;
+            }
+
+            .hero-section h2 {
+                font-size: 2.2rem;
+            }
+
+            nav ul li {
+                margin: 0 0.2rem;
+            }
+
+            nav ul li a {
+                padding: 1rem 0.6rem;
+                font-size: 0.9rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .modules-grid {
+                gap: 1.5rem;
+            }
+
+            .module-card {
+                border-radius: 10px;
+            }
+
+            .module-content {
+                padding: 1.8rem 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-section {
+                padding: 2.5rem 1rem;
+            }
+
+            .hero-section h2 {
+                font-size: 1.8rem;
+            }
+
+            .hero-section p {
+                font-size: 1.1rem;
+            }
+
+            h2 {
+                font-size: 1.6rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav ul li {
+                width: 100%;
+                text-align: center;
+            }
+
+            nav ul li a {
+                width: 100%;
+            }
+
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>太行山文化旅游</h1>
+        <p>探索太行之美，感受文化之韵</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="attractions.html">景点介绍</a></li>
+            <li><a href="culture.html">太行文化</a></li>
+            <li><a href="checkin.html">游客打卡</a></li>
+            <li><a href="routes.html">旅游路线</a></li>
+            <li><a href="restaurants.html">饭店推荐</a></li>
+            <li><a href="culture-products.html">文创产品</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- 轮播图 -->
+        <div class="carousel-container">
+            <!-- 轮播项1 -->
+            <div class="carousel-slide active">
+                <img src="https://picsum.photos/seed/taihang1/1200/600" alt="太行山脉" class="carousel-image">
+                <div class="carousel-content">
+                    <h2>太行山脉</h2>
+                    <p>探索壮美的自然风光，感受大自然的魅力</p>
+                    <a href="attractions.html" class="btn">开始探索</a>
+                </div>
+            </div>
+            <!-- 轮播项2 -->
+            <div class="carousel-slide">
+                <img src="https://picsum.photos/seed/taihang2/1200/600" alt="太行文化" class="carousel-image">
+                <div class="carousel-content">
+                    <h2>太行文化</h2>
+                    <p>感受深厚的文化底蕴，体验独特的民俗风情</p>
+                    <a href="culture.html" class="btn">了解文化</a>
+                </div>
+            </div>
+            <!-- 轮播项3 -->
+            <div class="carousel-slide">
+                <img src="https://picsum.photos/seed/taihang3/1200/600" alt="太行风光" class="carousel-image">
+                <div class="carousel-content">
+                    <h2>太行风光</h2>
+                    <p>欣赏美丽的山水画卷，留下难忘的回忆</p>
+                    <a href="routes.html" class="btn">查看路线</a>
+                </div>
+            </div>
+            <!-- 轮播项4 -->
+            <div class="carousel-slide">
+                <img src="https://picsum.photos/seed/taihang4/1200/600" alt="太行峡谷" class="carousel-image">
+                <div class="carousel-content">
+                    <h2>太行峡谷</h2>
+                    <p>探索雄伟的峡谷景观，感受大自然的鬼斧神工</p>
+                    <a href="attractions.html" class="btn">探索峡谷</a>
+                </div>
+            </div>
+            <!-- 轮播控制按钮 -->
+            <div class="carousel-controls">
+                <button class="carousel-btn" id="prevBtn">&lt;</button>
+                <button class="carousel-btn" id="nextBtn">&gt;</button>
+            </div>
+        </div>
+
+
+
+        <style>
+            /* 文化介绍模块样式 */
+            .culture-section {
+                margin: 4rem 0;
+                padding: 2rem;
+                background-color: white;
+                border-radius: 12px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            }
+
+            .culture-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 2rem;
+                margin-top: 2rem;
+            }
+
+            .culture-card {
+                background-color: #f8f9fa;
+                border-radius: 12px;
+                padding: 2rem;
+                text-align: center;
+                transition: all 0.3s ease;
+                border: 1px solid #e0e0e0;
+            }
+
+            .culture-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+                border-color: #667eea;
+            }
+
+            .culture-icon {
+                margin-bottom: 1.5rem;
+            }
+
+            .culture-card h3 {
+                color: #333;
+                margin-bottom: 1rem;
+                font-size: 1.3rem;
+                font-weight: 600;
+            }
+
+            .culture-card p {
+                color: #666;
+                line-height: 1.7;
+                font-size: 0.95rem;
+            }
+        </style>
+
+        <h2 style="text-align: center; color: #333; margin-bottom: 0;">模块导航</h2>
+        <div class="modules-grid">
+            <!-- 河南太行山文化介绍模块 -->
+            <div class="module-card">
+                <div class="module-image" style="background-image: url('https://picsum.photos/seed/culture/800/400');"></div>
+                <div class="module-content">
+                    <h3>太行文化</h3>
+                    <p>深入了解河南太行山的当地传说、非遗文化、红色文化和地质资源。</p>
+                    <a href="culture.html" class="module-btn">了解文化</a>
+                </div>
+            </div>
+            <!-- 景点介绍模块 -->
+            <div class="module-card">
+                <div class="module-image" style="background-image: url('https://picsum.photos/seed/attraction/800/400');"></div>
+                <div class="module-content">
+                    <h3>景点介绍</h3>
+                    <p>探索太行山脉的著名景点，了解每个景点的历史文化和自然风光。</p>
+                    <a href="attractions.html" class="module-btn">查看景点</a>
+                </div>
+            </div>
+
+            <!-- 游客打卡模块 -->
+            <div class="module-card">
+                <div class="module-image" style="background-image: url('https://picsum.photos/seed/checkin/800/400');"></div>
+                <div class="module-content">
+                    <h3>游客打卡</h3>
+                    <p>打卡获取积分，兑换太行山文创产品优惠券，购买精美的文创商品。</p>
+                    <a href="checkin.html" class="module-btn">立即打卡</a>
+                </div>
+            </div>
+
+            <!-- 专题旅游路线模块 -->
+            <div class="module-card">
+                <div class="module-image" style="background-image: url('https://picsum.photos/seed/route/800/400');"></div>
+                <div class="module-content">
+                    <h3>旅游路线</h3>
+                    <p>精心设计的专题旅游路线，带您全面领略太行山的魅力。</p>
+                    <a href="routes.html" class="module-btn">查看路线</a>
+                </div>
+            </div>
+
+            <!-- 饭店推荐模块 -->
+            <div class="module-card">
+                <div class="module-image" style="background-image: url('https://picsum.photos/seed/restaurant/800/400');"></div>
+                <div class="module-content">
+                    <h3>饭店推荐</h3>
+                    <p>推荐太行山景区当地的特色饭店和农家乐，品尝地道的太行美食。</p>
+                    <a href="restaurants.html" class="module-btn">查看饭店</a>
+                </div>
+            </div>
+
+            <!-- 文创产品模块 -->
+            <div class="module-card">
+                <div class="module-image" style="background-image: url('https://picsum.photos/seed/culturalproduct/800/400');"></div>
+                <div class="module-content">
+                    <h3>文创产品</h3>
+                    <p>精选太行山特色文创产品，用创意传递太行文化，把太行之美带回家。</p>
+                    <a href="culture-products.html" class="module-btn">查看产品</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 太行山文化旅游. All rights reserved.</p>
+    </footer>
+
+    <!-- 轮播图JavaScript -->
+    <script>
+        // 轮播图功能
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const totalSlides = slides.length;
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        // 显示指定幻灯片
+        function showSlide(index) {
+            // 隐藏所有幻灯片
+            slides.forEach(slide => slide.classList.remove('active'));
+            // 显示当前幻灯片
+            slides[index].classList.add('active');
+        }
+
+        // 下一张
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        // 上一张
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        // 自动轮播
+        let slideInterval = setInterval(nextSlide, 5000);
+
+        // 事件监听
+        prevBtn.addEventListener('click', () => {
+            clearInterval(slideInterval);
+            prevSlide();
+            slideInterval = setInterval(nextSlide, 5000);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            clearInterval(slideInterval);
+            nextSlide();
+            slideInterval = setInterval(nextSlide, 5000);
+        });
+
+        // 点击幻灯片暂停自动轮播
+        slides.forEach(slide => {
+            slide.addEventListener('click', () => {
+                clearInterval(slideInterval);
+                slideInterval = setInterval(nextSlide, 5000);
+            });
+        });
+    </script>
+</body>
+</html>

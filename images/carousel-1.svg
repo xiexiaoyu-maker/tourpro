@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400">
+  <!-- 背景 -->
+  <rect width="800" height="400" fill="#87CEEB"/>
+  
+  <!-- 太阳 -->
+  <circle cx="700" cy="80" r="50" fill="#FFD700" opacity="0.8"/>
+  
+  <!-- 山脉 -->
+  <path d="M0,300 L100,200 L200,280 L300,180 L400,260 L500,160 L600,240 L700,140 L800,220 L800,400 L0,400 Z" fill="#2F4F4F"/>
+  
+  <!-- 近处山脉 -->
+  <path d="M0,350 L150,280 L300,320 L450,260 L600,300 L750,240 L800,280 L800,400 L0,400 Z" fill="#556B2F"/>
+  
+  <!-- 树木 -->
+  <g transform="translate(50, 300)">
+    <rect x="15" y="0" width="10" height="40" fill="#8B4513"/>
+    <circle cx="20" cy="0" r="25" fill="#228B22"/>
+  </g>
+  
+  <g transform="translate(100, 320)">
+    <rect x="15" y="0" width="10" height="40" fill="#8B4513"/>
+    <circle cx="20" cy="0" r="25" fill="#228B22"/>
+  </g>
+  
+  <g transform="translate(150, 310)">
+    <rect x="15" y="0" width="10" height="40" fill="#8B4513"/>
+    <circle cx="20" cy="0" r="25" fill="#228B22"/>
+  </g>
+  
+  <g transform="translate(600, 320)">
+    <rect x="15" y="0" width="10" height="40" fill="#8B4513"/>
+    <circle cx="20" cy="0" r="25" fill="#228B22"/>
+  </g>
+  
+  <g transform="translate(650, 330)">
+    <rect x="15" y="0" width="10" height="40" fill="#8B4513"/>
+    <circle cx="20" cy="0" r="25" fill="#228B22"/>
+  </g>
+  
+  <!-- 河流 -->
+  <path d="M0,380 Q200,350 400,380 T800,380 L800,400 L0,400 Z" fill="#4682B4"/>
+  
+  <!-- 文字 -->
+  <text x="400" y="100" font-family="Arial" font-size="36" fill="white" text-anchor="middle" font-weight="bold">太行山脉</text>
+  <text x="400" y="140" font-family="Arial" font-size="24" fill="white" text-anchor="middle">自然风光</text>
+</svg>

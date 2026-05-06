@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <!-- 背景 -->
+  <rect width="400" height="300" fill="#87CEEB"/>
+  
+  <!-- 山峰 -->
+  <path d="M0,200 L100,100 L200,180 L300,80 L400,160 L400,300 L0,300 Z" fill="#696969"/>
+  
+  <!-- 瀑布 -->
+  <path d="M250,80 L250,150 L270,150 L270,80 Z" fill="#87CEEB" opacity="0.9"/>
+  <path d="M255,150 L265,150 L260,180 Z" fill="#87CEEB" opacity="0.9"/>
+  
+  <!-- 树木 -->
+  <g transform="translate(50, 230)">
+    <rect x="7" y="0" width="6" height="25" fill="#8B4513"/>
+    <circle cx="10" cy="0" r="15" fill="#228B22"/>
+  </g>
+  
+  <g transform="translate(80, 240)">
+    <rect x="7" y="0" width="6" height="25" fill="#8B4513"/>
+    <circle cx="10" cy="0" r="15" fill="#228B22"/>
+  </g>
+  
+  <g transform="translate(350, 230)">
+    <rect x="7" y="0" width="6" height="25" fill="#8B4513"/>
+    <circle cx="10" cy="0" r="15" fill="#228B22"/>
+  </g>
+  
+  <!-- 文字 -->
+  <text x="200" y="50" font-family="Arial" font-size="24" fill="white" text-anchor="middle" font-weight="bold">太行瀑布</text>
+</svg>

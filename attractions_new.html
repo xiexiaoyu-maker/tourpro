@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>太行山文化旅游 - 景点介绍</title>
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav ul li {
+            margin: 0 0.8rem;
+        }
+
+        nav ul li a {
+            display: block;
+            padding: 1.2rem 1rem;
+            text-decoration: none;
+            color: #555;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: #667eea;
+            background-color: #f0f4ff;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #667eea;
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 2rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 3px solid #e3f2fd;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        /* 景点介绍模块样式 */
+        .attractions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .attraction-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .attraction-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .attraction-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .attraction-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .attraction-image {
+            width: 100%;
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.4s ease;
+        }
+
+        .attraction-card:hover .attraction-image {
+            transform: scale(1.05);
+        }
+
+        .attraction-content {
+            padding: 2rem;
+        }
+
+        .attraction-content h3 {
+            margin-bottom: 0.8rem;
+            color: #333;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .attraction-type {
+            display: inline-block;
+            background-color: #667eea;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .attraction-type:hover {
+            background-color: #5a6fd8;
+            transform: translateY(-2px);
+        }
+
+        .attraction-content p {
+            color: #666;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* 景点详情模态框 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            overflow: auto;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2.5rem;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 900px;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close {
+            position: absolute;
+            right: 1.5rem;
+            top: 1.5rem;
+            font-size: 2.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: #666;
+            transition: all 0.3s ease;
+            line-height: 1;
+            width: 40px;
+            height: 40px;
+            text-align: center;
+            border-radius: 50%;
+        }
+
+        .close:hover {
+            color: #333;
+            background-color: #f0f0f0;
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-title {
+            font-size: 2.2rem;
+            color: #333;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .modal-type {
+            display: inline-block;
+            background-color: #667eea;
+            color: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .modal-type:hover {
+            background-color: #5a6fd8;
+            transform: translateY(-2px);
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 450px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 12px;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .modal-detail {
+            margin-bottom: 2rem;
+            background-color: #f8f9fa;
+            padding: 2rem;
+            border-radius: 12px;
+        }
+
+        .modal-detail h4 {
+            color: #333;
+            margin-bottom: 1.2rem;
+            font-size: 1.4rem;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 0.5rem;
+        }
+
+        .modal-detail p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+
+            nav ul li {
+                margin: 0 0.2rem;
+            }
+
+            nav ul li a {
+                padding: 1rem 0.6rem;
+                font-size: 0.9rem;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+                padding: 2rem;
+            }
+
+            .modal-title {
+                font-size: 1.8rem;
+            }
+
+            .modal-image {
+                height: 350px;
+            }
+
+            .attractions-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .attraction-content {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .attractions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                margin: 5% auto;
+                padding: 1.5rem;
+            }
+
+            .modal-image {
+                height: 300px;
+            }
+
+            .modal-title {
+                font-size: 1.6rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav ul li {
+                width: 100%;
+                text-align: center;
+            }
+
+            nav ul li a {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>太行山文化旅游</h1>
+        <p>探索太行之美，感受文化之韵</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="attractions.html">景点介绍</a></li>
+            <li><a href="culture.html">太行文化</a></li>
+            <li><a href="checkin.html">游客打卡</a></li>
+            <li><a href="routes.html">旅游路线</a></li>
+            <li><a href="restaurants.html">饭店推荐</a></li>
+            <li><a href="culture-products.html">文创产品</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h2>景点介绍</h2>
+        <div class="attractions-grid" id="attractionsGrid">
+            <!-- 动态生成景点卡片 -->
+        </div>
+    </div>
+
+    <!-- 景点详情模态框 -->
+    <div id="attractionModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div class="modal-body" id="modalBody">
+                <!-- 动态生成景点详情 -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 景点数据，包含详细信息
+        const attractions = [
+            {
+                id: 1,
+                name: "新乡八里沟",
+                type: "自然风光",
+                description: "八里沟景区是国家5A级旅游景区，位于河南省新乡市西北部辉县境内，总面积109平方公里，由八里沟、九莲山、天界山三大游览区组成，是集山水观光、休闲度假、民俗体验等为一体的复合型旅游景区。",
+                image: "images/culture_image_12.jpeg",
+                details: {
+                    location: "河南省新乡市西北部辉县境内",
+                    area: "109平方公里",
+                    level: "国家AAAAA级旅游景区",
+                    highlights: "天河大瀑布、红石河、桃花湾、回龙挂壁公路、老爷顶、360°云峰画廊、九莲潭、天壶瀑布",
+                    bestTime: "春季（3月-5月）山花烂漫，夏季（6月-8月）气候凉爽，秋季（9月-11月）层林尽染，冬季（12月-2月）雪景别有韵味",
+                    openingHours: "通常为07：30-18：00，具体可关注景区公告",
+                    ticketPrice: "门票+景区内往返大巴车，成人随买随用160元，提前2小时预定150元；未成年人、大学生随买随用100元，提前2小时预定99元；老人票40元。身高1.4米及以下儿童、60岁及以上老人、现役军人等免门票"
+                },
+                history: "八里沟景区地处太行山南麓、豫晋两省接壤处，历史悠久，文化底蕴深厚。景区内的回龙挂壁公路是新时代的'红色工程'，体现了'艰苦创业、百折不挠'的回龙精神。",
+                routes: [
+                    "一日游（经典线）：入口→桃花湾（赏桃花湖、抱犊桥瀑布，1小时）→抱犊桥（0.5小时）→天河瀑布+水帘洞（核心景点，2小时，可体验竹筏30元/人）→红石河（海拔1500米，红岩碧水，1小时），全程约5小时",
+                    "两日游（深度线）：Day1：桃花湾→天河瀑布，宿景区民宿；Day2：登一线天（狭窄岩缝，挑战性强）→玉皇峰俯瞰太行群峰"
+                ],
+                transportation: {
+                   自驾: "导航'八里沟景区大门'，郑州出发约2小时，新乡约1.5小时，停车场10元/天，建议8点前抵达避峰；郑州方向可走京港澳高速→转晋新高速→辉县出口→沿旅游指示牌至景区",
+                    publicTransport: "新乡客运总站乘直达班车（票价约20元，车程2小时），或先到辉县转景区专线；新乡汽车站每天有四趟发往八里沟景区（终点站：松树坪）的班车，时间分别是07:00、10:00、14:00、16:00，票价16元/人；也可先从新乡汽车总站坐车到辉县县城（票价6元/人），在李时珍像坐发往八里沟景区的班车（票价10元/人）；安阳每天有一班车发往八里沟景区（松树坪），时间在早上7:30，下午2:00从八里沟发车返回安阳；获嘉县发往八里沟景区的班车从早上八点开始，每一小时一班，末班车下午五点从景区发车"
+                },
+                internalTransport: "现有10座观光车45辆，行驶路线为景区大门内停车场—羊洲地停车场，游客可随时上车，乘车费用10元/人；周六、日及节假日，私家车可停放在景区内羊圈停车场",
+                hotels: [
+                    "瀑见度假酒店(南太行八里沟天河瀑布店)：距天河瀑布仅800米，拥有两个山泉无边泳池，提供车接车送和管家式服务，价格：868-3180元/晚，电话：0373-6286668",
+                    "七彩虹民宿(八里沟观景台店)：性价比超高的观景民宿，位于景区内山脚下，步行几分钟可到检票口，价格：96-258元/晚，电话：18603806927",
+                    "八里沟松迎阁酒店：位置极佳，就在景区检票口对面，价格实惠，老板热情提供游玩攻略，价格：195-500元/晚，电话：15516543334",
+                    "八里沟大酒店：位于景区检票口南50米，环境卫生好，设备设施齐全，适合家庭出游，价格：145-473元/晚，电话：0373-6805291",
+                    "云崖川舍(河南八里沟店)：新开业的智能民宿，房间配备智能马桶和观景露台，提供手工馒头和农家菜，价格：298-596元/晚，电话：18238778947",
+                    "遇见·山民宿(八里沟景区店)：装修精美，配备超清投影、徕芬吹风机等高端设施，老板提供详细旅游攻略，价格：238-618元/晚，电话：18803731179",
+                    "八里沟半山云居民宿：位于景区内的农家小院，提供免费接送服务和详细的游玩攻略，招牌地锅鸡备受好评，价格：196-388元/晚，电话：15249729448"
+                ],
+                notices: ["景区内部分路段坡度较大，徒步时要注意安全", "夏季做好防晒和防蚊虫措施，雨天道路湿滑需小心慢行", "景区内有猕猴，不要随意投喂和招惹"]
+            },
+            {
+                id: 2,
+                name: "焦作云台山",
+                type: "自然风光",
+                description: "云台山是全球首批世界地质公园、国家5A级旅游景区，集多个世界级、国家级称号于一身。景区以山称奇，以水叫绝，因峰冠雄，因峡显幽，景色荟萃各不同，是科普生态旅游精品景区。",
+                image: "images/culture_image_36.jpeg",
+                details: {
+                    location: "河南省焦作市修武县七贤镇沙墙村北2公里",
+                    level: "国家AAAAA级旅游景区、全球首批世界地质公园",
+                    highlights: "红石峡、潭瀑峡、茱萸峰、泉瀑峡、万善寺、子房湖",
+                    bestTime: "4月-5月山花烂漫，9月-10月秋色绚烂，气候宜人；7月-8月是雨季，瀑布最为壮观，也是避暑胜地",
+                    openingHours: "旺季（3月1日-11月30日）06：00-18：30；淡季（12月1日-次年2月底）07：00-17：30。部分景点冬季可能关闭维护，具体以景区当天公告为准",
+                    ticketPrice: "旺季门票120元/人，淡季60元/人，景区交通车60元/人（必购，3日有效）。此外，索道、玻璃栈道等项目需单独购票"
+                },
+                history: "云台山在远古时代乃是一片汪洋，后经造山运动形成今天的地质地貌。景区内的红石峡以其独特的丹霞地貌和清澈的溪流而闻名，茱萸峰则因唐代大诗人王维的诗句'遥知兄弟登高处，遍插茱萸少一人'而闻名遐迩。",
+                routes: [
+                    "经典3天2晚路线：Day1：抵达云台山，住宿定在岸上服务区，下午游玩红石峡（云台山王牌景点，有'盆景峡谷'美誉）；Day2：上午挑战茱萸峰，下午亲水游玩潭瀑峡，对猴子感兴趣可顺路去猕猴谷看表演；Day3：逛猕猴谷看太行猕猴，或去万善寺感受禅意，或去泉瀑峡寻找云台天瀑源头",
+                    "2天行程调整：舍弃第三天行程，将红石峡、茱萸峰、潭瀑峡三个核心景点安排在两天内完成"
+                ],
+                transportation: {
+                   自驾: "石家庄方向：石家庄上京珠高速—卫辉下—辉县—八里沟景区（可联动游玩，再前往云台山）；太原方向：太原上太长高速—晋城，转焦晋高速到焦作西下—云台山—薄壁镇—高庙收费站（出站左拐）—八里沟景区（可联动游玩）；徐州方向：徐州上连霍高速—商丘—郑州下，转京珠高速到新乡—辉县—八里沟景区（可联动游玩），再前往云台山；西安方向：西安上连霍高速—洛阳转二广高速到济源方向—转焦温高速到焦作下—云台山—薄壁镇—高庙收费站（出站左拐）—八里沟景区（可联动游玩）；济南方向：济南—聊城—濮阳—鹤壁—卫辉—辉县—八里沟景区（可联动游玩），再前往云台山；武汉方向：武汉上京珠高速—信阳—新乡下—辉县—八里沟景区（可联动游玩），再前往云台山",
+                    publicTransport: "可乘坐Z3路旅游专线公交，终点站为云台山"
+                },
+                hotels: [
+                    "映山红民宿酒店：三面环山的绝佳位置，躺在床上就能欣赏云台山玻璃栈道和索道穿梭的美景，拥有超大户外草坪、270°观景阳台和智能马桶等设施，价格：161-296元/晚，电话：0391-7183888",
+                    "云端觅境民宿(云台山岸上服务区店)：楼顶无边泳池和天空之镜，可俯瞰茱萸峰和凤凰岭美景，老板提供免费航拍和旅拍服务，价格：198-358元/晚，电话：13643918620",
+                    "溪山山居美学园：由大粮仓改造而成的网红民宿，融入大量中国古典元素，多数房间配备独立小院和私汤温泉池，还有窑洞、帐篷等特色房型，价格：499-799元/晚，电话：15138096969",
+                    "云台山华曼&1123设计师酒店(岸上店)：高档设计师酒店，采用全屋智能系统和慕斯床垫，配备超大观景平台和户外泳池，价格：298-596元/晚，电话：0391-7111123",
+                    "璞澜民宿(云台山店)：日式简约风格民宿，位于小吃一条街尽头，房间配备大阳台可观山景，还有蓝牙音响营造浪漫氛围，价格：150元起/晚，电话：13839183713",
+                    "逸美轻奢酒店(岸上服务区店)：新开业酒店，装修风格现代轻奢，出门30米就是岸上商业街，交通便利，价格：139-206元/晚，电话：13839172808",
+                    "翰风民宿酒店：现代简约风格的原木风民宿，配备70寸巨幕投影和阳光露台，提供小米粥、手工馒头等当地特色早餐，价格：258-308元/晚，电话：13140439291",
+                    "几何民宿酒店(云台山岸上服务区店)：经济型民宿，交通极为便利，从下车点到酒店仅需2分钟，房间配备洗衣机等生活设施，价格：128元起/晚，电话：13462889641"
+                ],
+                notices: ["景区门票仅限本人使用", "在指定区域游览，勿进入未开放区域", "建议购买个人人身意外伤害保险", "山底与山顶温差较大，需根据季节适当增减衣物"]
+            },
+            {
+                id: 3,
+                name: "安阳林虑山",
+                type: "自然风光",
+                description: "林虑山是林州市一系列景区的总称，是国家级风景名胜区、国家4A级旅游景区、国家地质公园，也是'亚洲第一，世界一流'的滑翔基地。景区属暖温半湿润大陆性季风气候，最高山峰海拔1675米，有独特山区气候特征，兼具自然与人文景观，历史悠久，文化底蕴深厚。",
+                image: "images/culture_image_29.jpeg",
+                details: {
+                    location: "河南省安阳市林州市石板岩乡太行大峡谷风景区",
+                    area: "包含多个子景区",
+                    level: "国家级风景名胜区、国家AAAA级旅游景区、国家地质公园",
+                    highlights: "太行之魂王相岩、桃花谷、冰冰背、太行平湖、国际滑翔基地",
+                    bestTime: "春季（3-5月）可赏山花烂漫，夏季（6-8月）是避暑胜地，秋季（10-11月）能看层林尽染",
+                    openingHours: "通常为7：00-18：00，具体可能因景区或季节有所调整",
+                    ticketPrice: "林虑山景区包含多个子景区，以太行大峡谷为例，门票140元（含门票80元、景交60元），门票有效期2天。部分人群可享受半价票或免门票优惠"
+                },
+                history: "林虑山历史悠久，文化底蕴深厚。太行大峡谷形成于距今12亿年前后的地壳运动，经过长期的流水侵蚀和风化作用，形成了今天雄奇壮美的峡谷景观。王相岩因商王武丁与傅说的故事而得名，具有重要的历史文化价值。",
+                routes: [
+                    "一日游（经典线）：太行大峡谷入口→乘景交车至太行天路（俯瞰峡谷全景，乘车+观景约1.5小时）→桃花谷（赏溪流、瀑布、溶洞，徒步约2小时）→返回景区出口，全程约4-5小时",
+                    "两日游（深度线）：Day1：抵达林虑山，住宿石板岩镇，下午游玩王相岩（登悬空栈道、观筒梯，耗时约2.5小时），晚上逛石板岩镇夜景；Day2：上午前往红旗渠（参观青年洞、红旗渠纪念馆，了解红色历史，耗时约3小时），下午返程；或上午游玩太行屋脊（体验玻璃栈道、高山滑索，耗时约3小时），下午返程"
+                ],
+                transportation: {
+                   自驾: "郑州方向：京港澳高速→南林高速→林州出口下→沿太行大峡谷旅游专线（约2.5小时）；安阳方向：从安阳城区出发，走安林高速→林州出口→太行大峡谷，车程约1.5小时，景区停车场收费10元/天",
+                    publicTransport: "安阳汽车总站有直达林州的班车（每20分钟一班，票价约15元，车程1小时），到林州汽车站后转乘前往石板岩镇（太行大峡谷景区入口）的班车（每30分钟一班，票价约10元，车程40分钟）；安阳每天有一班车发往八里沟景区（松树坪），可顺路规划林虑山行程，早上7:30发车，下午2:00返程"
+                },
+                hotels: [
+                    "伴山.石庐：海拔1000米太行山顶的宝藏民宿，360°环绕山景，石头搭建的传统老房子，观景茶房可边喝茶边赏不同时刻的山景变化，价格：338-583元/晚，电话：18103862668",
+                    "林州山悦民宿：距离林虑山最近的精品民宿，仅230米，侘寂风装修充满艺术气息，配备全景落地窗和观景浴缸，价格：298-596元/晚，电话：16692236633",
+                    "山止川行民宿：安阳市客栈民宿收藏榜第1名，现代风设计的独栋民宿，270度山川私寓家庭房拍照特别出片，一楼还有餐厅提供农家菜和各种炒菜，价格：198-458元/晚，电话：0372-6550666",
+                    "林州岩叙酒店：全屋智能化亲子酒店，一进入石板岩小镇就能看到，阳台房可远眺小镇夜景和山间晨雾，负一楼有自助餐和玩水区域，价格：348-688元/晚，电话：0372-6963888",
+                    "林州半山半水民宿：高性价比民宿，设有麻将房，提供免费停车服务和免费早餐，价格：168-388元/晚，电话：17513070008",
+                    "林州慢时光精品民宿：价格最实惠的精品民宿选择，位于公寓楼16层，环境安静，24小时在线服务，价格：124元起/晚，电话：16637263302",
+                    "东麓园酒店：安阳市观景酒店好评榜第8名，花园式度假酒店，有咖啡厅、图书馆等配套设施，中西餐厅提供丰富餐饮选择，价格：338-1088元/晚，电话：0372-6667666",
+                    "林州市薄荷塘度假酒店：正对太行山的观景度假酒店，四面被群山环绕，门口有潺潺小河流水，床垫舒适，价格：298-596元/晚，电话：18639085677",
+                    "林州观芷民宿(石板岩高家台店)：入围安阳市客栈民宿好评榜，位于'中国画家村'高家台，周边有山有水，生活气息浓郁，白天四处都有写生的学生，价格：168-388元/晚，电话：16692270505"
+                ],
+                notices: ["景区内部分路段地势险峻，游玩时需注意安全，遵循指示牌，不要擅自进入未开发区域", "如需体验滑翔等极限运动，要选择正规机构，听从教练指导", "乘坐公共交通前往景区时，需关注班车时间，提前规划好行程"]
+            },
+            {
+                id: 4,
+                name: "鹤壁云梦山",
+                type: "人文历史",
+                description: "云梦山是国家4A级景区、国家森林公园和全国重点文物保护单位，被誉为'中华第一古军校'。这里是战国时期纵横家鼻祖鬼谷子隐居授徒的地方，孙膑、庞涓、苏秦、张仪等名家皆出其门下。",
+                image: "images/culture_image_16.jpeg",
+                details: {
+                    location: "河南省鹤壁市淇县境内，地处南太行山脉",
+                    level: "国家AAAA级景区、国家森林公园、全国重点文物保护单位",
+                    highlights: "鬼谷祠、孙膑洞、庞涓洞、舍身台、水帘洞、云梦大草原、五里鬼谷、八卦城、南天门",
+                    bestTime: "每年4月至10月，春季山花烂漫，夏季清凉避暑，秋季草原金黄，景色宜人",
+                    openingHours: "通常为08：00-17：30，冬季可能提前关闭",
+                    ticketPrice: "门票价格为60元/人。景区内部公交票价为35元/人，1.2米以下儿童免费乘车"
+                },
+                history: "云梦山历史悠久，文化底蕴深厚，是战国时期纵横家鼻祖鬼谷子隐居授徒的地方。鬼谷子在此培养出了孙膑、庞涓、苏秦、张仪等众多历史名人，这些学生后来在战国时期的政治舞台上发挥了重要作用，对中国历史产生了深远影响。",
+                routes: [
+                    "一日游：景区入口→乘观光车至云梦大草原（赏太行草原风光，体验骑马、射箭，约1小时）→步行至鬼谷祠（了解鬼谷子文化，参观战国古军庠，约1小时）→水帘洞（观天然溶洞与瀑布，约0.5小时）→八卦城（体验八卦文化，打卡拍照，约0.5小时）→沿步道下山或乘观光车返回出口，全程约4-5小时"
+                ],
+                transportation: {
+                   自驾: "郑州方向：京港澳高速→淇县出口下→沿云梦山旅游专线（约2小时），景区停车场收费5元/天；鹤壁方向：从鹤壁市区出发，走淇浚快速通道→淇县→云梦山，车程约1小时；安阳方向：京港澳高速→南林高速→淇县出口→云梦山，车程约1.5小时；济南方向：济聊高速→青银高速→京港澳高速→淇县出口→云梦山，车程约3小时",
+                    publicTransport: "鹤壁汽车总站有直达淇县的班车（每15分钟一班，票价约8元，车程40分钟），到淇县汽车站后转乘前往云梦山景区的旅游班车（每天6班，发车时间7:00-16:00，票价约8元，车程30分钟）；新乡方向：新乡客运总站乘至淇县的班车（每30分钟一班，票价约12元，车程1小时），再转景区班车至云梦山"
+                },
+                hotels: [
+                    "灵山·归朝歌旅居民宿：距离云梦山中心点最近的选择，仅6.8公里，单栋别墅配小院子的设计，采用庭院式装修风格，价格：104-501元/晚，电话：15539210521",
+                    "陌上轻居酒店(鹤壁淇县云梦大道店)：新开业的国风主题酒店，评分高达4.9分，荣登鹤壁市高档酒店好评榜第1名，采用国风风格装修，服务一流，价格：298-596元/晚，电话：0392-7720666",
+                    "维也纳酒店(鹤壁淇县云梦大道店)：知名连锁品牌，评分4.7分，鹤壁市舒适酒店人气榜第5名，房间宽敞明亮，卫生间干湿分离，服务贴心周到，价格：104-257元/晚，电话：0392-3663333",
+                    "君棠酒店(鹤壁淇县汽车站云梦大道店)：鹤壁市亲子酒店好评榜第1名，房间大而精致，空间宽敞，内部布置优雅精致，配备智能机器人服务，早餐丰富美味，价格：123-176元/晚，电话：17539281177",
+                    "天天如家商务酒店：鹤壁市舒适酒店热销榜第5名，位于县城中心，人流量少不堵车，周边商业发达，价格：139-511元/晚，电话：0392-7259999",
+                    "汉庭酒店(鹤壁淇县汽车站店)：知名连锁品牌，新装修后更换了全部羽绒被，配备0压床垫，柔软又有支撑性，热水充足，网络高速稳定，价格：155-185元/晚，电话：0392-7225999",
+                    "7天酒店(淇县汽车站店)：以普通房价能住上豪华大气的房间，甚至还有婚礼套房，性价比极高，酒店环境超赞，布局大气奢华，价格：101-180元/晚，电话：0392-2265888",
+                    "中怡宾馆：距离云梦山中心点8.4公里，是距离第二近的住宿选择，房间干净整洁，性价比高，床垫也非常舒服，价格：74-133元/晚，电话：15239259968"
+                ],
+                notices: ["建议穿登山鞋，携带防晒衣帽，夏季需带驱蚊液", "部分山路陡峭，雨天慎行，草原区域注意防滑", "山顶有小卖部，但建议自备干粮和水"]
+            }
+        ];
+
+        // 当前选中的景点
+        let selectedAttraction = null;
+
+        // 初始化页面
+        function init() {
+            renderAttractions();
+        }
+
+        // 渲染景点卡片
+        function renderAttractions() {
+            const grid = document.getElementById('attractionsGrid');
+            grid.innerHTML = attractions.map(attraction => `
+                <div class="attraction-card" onclick="openModal(${attraction.id})">
+                    <div class="attraction-image" style="background-image: url('${attraction.image}');"></div>
+                    <div class="attraction-content">
+                        <span class="attraction-type">${attraction.type}</span>
+                        <h3>${attraction.name}</h3>
+                        <p>${attraction.description}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 打开模态框
+        function openModal(attractionId) {
+            const attraction = attractions.find(a => a.id === attractionId);
+            if (!attraction) return;
+
+            const modalBody = document.getElementById('modalBody');
+            modalBody.innerHTML = `
+                <div class="modal-header">
+                    <h3 class="modal-title">${attraction.name}</h3>
+                    <span class="modal-type">${attraction.type}</span>
+                </div>
+                <div class="modal-image" style="background-image: url('${attraction.image}');"></div>
+                <div class="modal-description">
+                    ${attraction.description}
+                </div>
+                <div class="modal-detail">
+                    <h4>基本信息</h4>
+                    ${Object.entries(attraction.details).map(([key, value]) => `
+                        <p><strong>${formatKey(key)}:</strong> ${value}</p>
+                    `).join('')}
+                </div>
+                <div class="modal-detail">
+                    <h4>历史文化</h4>
+                    <p>${attraction.history}</p>
+                </div>
+                <div class="modal-detail">
+                    <h4>推荐路线</h4>
+                    <ul>
+                        ${attraction.routes.map(route => `<li>${route}</li>`).join('')}
+                    </ul>
+                </div>
+                <div class="modal-detail">
+                    <h4>交通指南</h4>
+                    <h5>自驾</h5>
+                    <p>${attraction.transportation.drive}</p>
+                    <h5>公共交通</h5>
+                    <p>${attraction.transportation.publicTransport}</p>
+                </div>
+                <div class="modal-detail">
+                    <h4>附近住宿</h4>
+                    <ul>
+                        ${attraction.hotels.map(hotel => `<li>${hotel}</li>`).join('')}
+                    </ul>
+                </div>
+                <div class="modal-detail">
+                    <h4>注意事项</h4>
+                    <ul>
+                        ${attraction.notices.map(notice => `<li>${notice}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+
+            document.getElementById('attractionModal').style.display = 'block';
+        }
+
+        // 关闭模态框
+        function closeModal() {
+            document.getElementById('attractionModal').style.display = 'none';
+        }
+
+        // 格式化key为中文
+        function formatKey(key) {
+            const keyMap = {
+                location: '地理位置',
+                area: '面积',
+                level: '景区等级',
+                highlights: '主要景点',
+                bestTime: '最佳游览时间',
+                openingHours: '开放时间',
+                ticketPrice: '门票价格'
+            };
+            return keyMap[key] || key;
+        }
+
+        // 点击模态框外部关闭
+        window.onclick = function(event) {
+            const modal = document.getElementById('attractionModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200">
+    <!-- 背景 -->
+    <rect width="400" height="200" fill="#E6E6FA"/>
+    
+    <!-- 圆形主体 -->
+    <circle cx="200" cy="100" r="60" fill="#9370DB" stroke="#6A5ACD" stroke-width="3"/>
+    
+    <!-- 打卡图标 -->
+    <text x="200" y="100" font-family="Arial" font-size="36" fill="white" text-anchor="middle" font-weight="bold">打卡</text>
+    
+    <!-- 积分兑换文字 -->
+    <text x="200" y="135" font-family="Arial" font-size="18" fill="#6A5ACD" text-anchor="middle">积分兑换</text>
+    
+    <!-- 装饰元素 -->
+    <circle cx="140" cy="80" r="15" fill="#DDA0DD" opacity="0.8"/>
+    <circle cx="260" cy="120" r="10" fill="#DDA0DD" opacity="0.8"/>
+    <circle cx="180" cy="140" r="12" fill="#DDA0DD" opacity="0.8"/>
+    <circle cx="220" cy="60" r="8" fill="#DDA0DD" opacity="0.8"/>
+</svg>

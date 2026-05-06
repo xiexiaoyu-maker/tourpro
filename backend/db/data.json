@@ -1,0 +1,23 @@
+{
+  "users": [
+    {
+      "id": 1764486965085,
+      "name": "gg",
+      "points": 50,
+      "checkin_count": 1,
+      "last_checkin": "2025-11-30T07:16:04.895Z",
+      "created_at": "2025-11-30T07:16:04.895Z",
+      "updated_at": "2025-11-30T07:16:04.895Z"
+    }
+  ],
+  "checkins": [
+    {
+      "id": 1764486965395,
+      "user_id": 1764486965085,
+      "location": "ss",
+      "points_earned": 50,
+      "created_at": "2025-11-30T07:16:04.895Z"
+    }
+  ],
+  "checkinMedia": []
+}

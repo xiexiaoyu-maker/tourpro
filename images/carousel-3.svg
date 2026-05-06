@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400">
+  <!-- 背景 -->
+  <rect width="800" height="400" fill="#F0E68C"/>
+  
+  <!-- 山脉 -->
+  <path d="M0,300 L200,200 L400,280 L600,180 L800,260 L800,400 L0,400 Z" fill="#696969"/>
+  
+  <!-- 湖泊 -->
+  <ellipse cx="400" cy="350" rx="200" ry="40" fill="#87CEEB" opacity="0.8"/>
+  
+  <!-- 小船 -->
+  <g transform="translate(350, 340)">
+    <!-- 船身 -->
+    <ellipse cx="30" cy="10" rx="30" ry="10" fill="#8B4513"/>
+    <!-- 船帆 -->
+    <rect x="30" y="-30" width="2" height="30" fill="#A0522D"/>
+    <polygon points="30,-30 60,-30 30,-10" fill="#FFFFFF"/>
+  </g>
+  
+  <!-- 人群 -->
+  <g transform="translate(200, 360)">
+    <!-- 人1 -->
+    <circle cx="10" cy="0" r="10" fill="#FFDAB9"/>
+    <rect x="5" y="10" width="10" height="20" fill="#FF6347"/>
+  </g>
+  
+  <g transform="translate(220, 360)">
+    <!-- 人2 -->
+    <circle cx="10" cy="0" r="10" fill="#FFDAB9"/>
+    <rect x="5" y="10" width="10" height="20" fill="#4169E1"/>
+  </g>
+  
+  <g transform="translate(240, 360)">
+    <!-- 人3 -->
+    <circle cx="10" cy="0" r="10" fill="#FFDAB9"/>
+    <rect x="5" y="10" width="10" height="20" fill="#32CD32"/>
+  </g>
+  
+  <!-- 文字 -->
+  <text x="400" y="100" font-family="Arial" font-size="36" fill="white" text-anchor="middle" font-weight="bold">太行风光</text>
+  <text x="400" y="140" font-family="Arial" font-size="24" fill="white" text-anchor="middle">旅游胜地</text>
+</svg>

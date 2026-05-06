@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>河南太行山文化介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav ul li {
+            margin: 0 0.8rem;
+        }
+
+        nav ul li a {
+            display: block;
+            padding: 1.2rem 1rem;
+            text-decoration: none;
+            color: #555;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: #667eea;
+            background-color: #f0f4ff;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #667eea;
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .section {
+            margin: 4rem 0;
+            padding: 3rem;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        .section h3 {
+            color: #555;
+            margin: 1.5rem 0 1rem;
+            font-size: 1.5rem;
+        }
+
+        .section p {
+            margin-bottom: 1.2rem;
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .subsection {
+            margin: 2.5rem 0;
+            padding: 2rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .subsection h3 {
+            margin-top: 0;
+        }
+
+        .culture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .culture-card {
+            background-color: #f8f9fa;
+            padding: 2rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border-left: 4px solid #667eea;
+        }
+
+        .culture-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .culture-card h4 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .culture-card p {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            background-color: #e3f2fd;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 4px solid #2196f3;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #333 0%, #555 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            header h1 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+            }
+
+            nav ul li {
+                margin: 0.5rem;
+            }
+
+            nav ul li a {
+                padding: 0.8rem 1.2rem;
+                font-size: 0.9rem;
+            }
+
+            .section {
+                padding: 2rem 1.5rem;
+                margin: 2.5rem 0;
+            }
+
+            .section h2 {
+                font-size: 1.8rem;
+            }
+
+            .subsection {
+                padding: 1.5rem;
+            }
+
+            .culture-grid {
+                grid-template-columns: 1fr;
+            }
+            #map {
+                width: 100%;
+                height: 400px;
+                margin-top: 20px;
+                border-radius: 8px;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            /* Hero Grid Styles */
+            .hero-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 20px;
+                margin-top: 20px;
+            }
+            
+            .hero-card {
+                background-color: #f9f9f9;
+                padding: 20px;
+                border-radius: 8px;
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+                transition: transform 0.3s ease;
+            }
+            
+            .hero-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            }
+            
+            .hero-card h4 {
+                color: #d35400;
+                margin-bottom: 10px;
+                font-size: 1.2rem;
+            }
+            
+            /* Geo Grid Styles */
+            .geo-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 20px;
+                margin-top: 20px;
+            }
+            
+            .geo-card {
+                background-color: #f9f9f9;
+                padding: 20px;
+                border-radius: 8px;
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+                transition: transform 0.3s ease;
+            }
+            
+            .geo-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            }
+            
+            .geo-card h4 {
+                color: #2c3e50;
+                margin-bottom: 10px;
+                font-size: 1.2rem;
+            }
+            
+            /* Additional list styles */
+            .subsection ul {
+                margin-left: 20px;
+                margin-top: 10px;
+            }
+            
+            .subsection li {
+                margin-bottom: 8px;
+                line-height: 1.6;
+            }
+            
+            /* Highlight box enhancement */
+            .highlight {
+                background-color: rgba(211, 84, 0, 0.1);
+                border-left: 4px solid #d35400;
+                padding: 15px;
+                margin: 15px 0;
+                border-radius: 0 8px 8px 0;
+            }
+            
+            .highlight h4 {
+                color: #d35400;
+                margin-bottom: 8px;
+            }
+            
+            /* Module Navigation Styles */
+            .module-nav {
+                background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+                border-radius: 20px;
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06), 0 2px 10px rgba(0, 0, 0, 0.04);
+                margin: 3rem 0;
+                padding: 3rem 2.5rem;
+                position: sticky;
+                top: 80px;
+                z-index: 900;
+                border: 1px solid rgba(102, 126, 234, 0.06);
+                backdrop-filter: blur(10px);
+            }
+            
+            .module-nav ul {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                gap: 1.5rem;
+            }
+            
+            .module-nav li {
+                margin: 0;
+            }
+            
+            .module-nav a {
+                text-decoration: none;
+                color: #1a202c;
+                padding: 2.5rem 1.5rem;
+                border-radius: 16px;
+                transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+                font-weight: 600;
+                font-size: 1.1rem;
+                background: #ffffff;
+                border: 2px solid rgba(226, 232, 240, 0.8);
+                position: relative;
+                overflow: hidden;
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05), 0 2px 6px rgba(0, 0, 0, 0.03);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .module-nav a::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+                opacity: 0;
+                transition: all 0.45s ease;
+                border-radius: 16px;
+            }
+            
+            .module-nav a::after {
+                content: attr(data-icon);
+                display: block;
+                font-size: 3rem;
+                line-height: 1;
+                margin-bottom: 0.5rem;
+                transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            
+            /* Individual module colors */
+            .module-nav li:nth-child(1) a {
+                background: linear-gradient(135deg, #eef2ff 0%, #ffffff 100%);
+                border-left: 4px solid transparent;
+            }
+            
+            .module-nav li:nth-child(1) a::after {
+                content: '📖';
+                filter: drop-shadow(0 2px 4px rgba(102, 126, 234, 0.3));
+            }
+            
+            .module-nav li:nth-child(2) a {
+                background: linear-gradient(135deg, #faf5ff 0%, #ffffff 100%);
+                border-left: 4px solid transparent;
+            }
+            
+            .module-nav li:nth-child(2) a::after {
+                content: '🎭';
+                filter: drop-shadow(0 2px 4px rgba(118, 75, 162, 0.3));
+            }
+            
+            .module-nav li:nth-child(3) a {
+                background: linear-gradient(135deg, #fff1f2 0%, #ffffff 100%);
+                border-left: 4px solid transparent;
+            }
+            
+            .module-nav li:nth-child(3) a::after {
+                content: '🚩';
+                filter: drop-shadow(0 2px 4px rgba(240, 147, 251, 0.3));
+            }
+            
+            .module-nav li:nth-child(4) a {
+                background: linear-gradient(135deg, #ecfeff 0%, #ffffff 100%);
+                border-left: 4px solid transparent;
+            }
+            
+            .module-nav li:nth-child(4) a::after {
+                content: '🏔️';
+                filter: drop-shadow(0 2px 4px rgba(79, 172, 254, 0.3));
+            }
+            
+            .module-nav a:hover {
+                transform: translateY(-8px) scale(1.03);
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12), 0 10px 25px rgba(102, 126, 234, 0.2);
+            }
+            
+            .module-nav a:hover::before {
+                opacity: 1;
+            }
+            
+            .module-nav a:hover::after {
+                transform: scale(1.2) rotate(5deg);
+            }
+            
+            /* Hover colors for each module */
+            .module-nav li:nth-child(1) a:hover {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                border-color: transparent;
+                border-left-color: #5a67d8;
+            }
+            
+            .module-nav li:nth-child(2) a:hover {
+                background: linear-gradient(135deg, #764ba2 0%, #9333ea 100%);
+                color: white;
+                border-color: transparent;
+                border-left-color: #6b46c1;
+            }
+            
+            .module-nav li:nth-child(3) a:hover {
+                background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+                color: white;
+                border-color: transparent;
+                border-left-color: #ec4899;
+            }
+            
+            .module-nav li:nth-child(4) a:hover {
+                background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+                color: white;
+                border-color: transparent;
+                border-left-color: #06b6d4;
+            }
+            
+            .module-nav a.active {
+                transform: translateY(-6px) scale(1.03);
+                box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15), 0 8px 22px rgba(102, 126, 234, 0.25);
+            }
+            
+            .module-nav a.active::before {
+                opacity: 1;
+            }
+            
+            .module-nav a.active::after {
+                transform: scale(1.15);
+                animation: pulse 2s ease-in-out infinite;
+            }
+            
+            @keyframes pulse {
+                0%, 100% { transform: scale(1.15); }
+                50% { transform: scale(1.2); }
+            }
+            
+            /* Active module specific colors */
+            .module-nav li:nth-child(1) a.active {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                border-color: transparent;
+                border-left-color: #5a67d8;
+                box-shadow: 0 15px 45px rgba(102, 126, 234, 0.3), 0 8px 22px rgba(0, 0, 0, 0.1);
+            }
+            
+            .module-nav li:nth-child(2) a.active {
+                background: linear-gradient(135deg, #764ba2 0%, #9333ea 100%);
+                color: white;
+                border-color: transparent;
+                border-left-color: #6b46c1;
+                box-shadow: 0 15px 45px rgba(118, 75, 162, 0.3), 0 8px 22px rgba(0, 0, 0, 0.1);
+            }
+            
+            .module-nav li:nth-child(3) a.active {
+                background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+                color: white;
+                border-color: transparent;
+                border-left-color: #ec4899;
+                box-shadow: 0 15px 45px rgba(240, 147, 251, 0.3), 0 8px 22px rgba(0, 0, 0, 0.1);
+            }
+            
+            .module-nav li:nth-child(4) a.active {
+                background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+                color: white;
+                border-color: transparent;
+                border-left-color: #06b6d4;
+                box-shadow: 0 15px 45px rgba(79, 172, 254, 0.3), 0 8px 22px rgba(0, 0, 0, 0.1);
+            }
+            
+            /* 响应式设计 */
+            @media (max-width: 992px) {
+                .module-nav ul {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+            
+            @media (max-width: 576px) {
+                .module-nav {
+                    padding: 1.5rem;
+                }
+                
+                .module-nav ul {
+                    grid-template-columns: 1fr;
+                    gap: 1rem;
+                }
+                
+                .module-nav a {
+                    padding: 1.5rem 1rem;
+                }
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>河南太行山文化介绍</h1>
+            <p>探索太行山脉深厚的文化底蕴与历史传承</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="attractions.html">景点介绍</a></li>
+                <li><a href="culture.html">太行文化</a></li>
+                <li><a href="checkin.html">游客打卡</a></li>
+                <li><a href="routes.html">旅游路线</a></li>
+                <li><a href="restaurants.html">饭店推荐</a></li>
+                <li><a href="culture-products.html">文创产品</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- 模块导航 -->
+        <div class="module-nav" id="moduleNav">
+            <ul>
+                <li><a href="#localLegends" class="nav-link">当地传说</a></li>
+                <li><a href="#intangibleHeritage" class="nav-link">非遗文化</a></li>
+                <li><a href="#redCulture" class="nav-link">红色文化</a></li>
+                <li><a href="#geologicalResources" class="nav-link">地质资源</a></li>
+            </ul>
+        </div>
+
+        <!-- 当地传说 -->
+        <section class="section" id="localLegends">
+            <h2>当地传说</h2>
+            <div class="subsection">
+                <h3>女娲补天</h3>
+                <p>太行山地区是女娲补天传说的重要发源地之一。据《淮南子·览冥训》记载，远古时期，天塌地陷，洪水泛滥，女娲炼五色石以补苍天，断鳌足以立四极，杀黑龙以济冀州，积芦灰以止淫水。冀州正是古代对太行山地区的称呼。</p>
+                <p>传说中，女娲在补天时曾在太行山上采集五色石，如今在河南济源的王屋山仍有"五色石岭"的遗迹。而河北涉县的娲皇宫更是保存了大量与女娲相关的古建筑和文物，是全国规模最大、年代最久的祭祀女娲的古建筑群。</p>
+                <div class="highlight">
+                    <h4>相关景点</h4>
+                    <p>王屋山的娲皇庙、涉县的娲皇宫、山西长治的女娲祠等都是与女娲传说密切相关的著名景点，每年农历三月十八（传说中女娲的生日）都会举办盛大的祭祀活动，吸引全国各地的游客前来朝圣。</p>
+                </div>
+            </div>
+            
+            <div class="subsection">
+                <h3>愚公移山</h3>
+                <p>愚公移山的故事同样发生在太行山地区。传说古代有一位名叫愚公的老人，面对门前的太行、王屋两座大山，决心带领子孙后代将其移走。他的精神感动了天帝，天帝派大力神帮助他移走了大山。</p>
+                <p>这个故事最早记载于《列子·汤问》，体现了古代劳动人民改造自然的勇气和决心，成为中华民族坚韧不拔精神的象征。在河南济源的王屋山景区，至今仍有"愚公村"、"愚公洞"、"愚公井"等与传说相关的景点。</p>
+                <div class="highlight">
+                    <h4>文化影响</h4>
+                    <p>愚公移山的故事不仅在中国家喻户晓，还被翻译成多种文字传播到世界各地。毛泽东主席曾在《愚公移山》一文中引用这个故事，号召全国人民发扬愚公精神，推翻帝国主义和封建主义的压迫。</p>
+                </div>
+            </div>
+            
+            <div class="subsection">
+                <h3>神农尝百草</h3>
+                <p>据《史记》记载，神农氏曾在太行山地区尝百草、辨五谷，开创了中国古代的农业文明。河南焦作的神农山就是传说中神农氏活动的重要区域之一。</p>
+                <p>神农山景区内有许多与神农氏相关的景点，如神农祭坛、神农庙、神农尝草处等。其中，神农祭坛是一座高达99.9米的巨型神农雕像，象征着神农氏对中华文明的巨大贡献。</p>
+                <p>传说中，神农氏为了寻找治疗疾病的草药，曾在太行山上尝遍了百草，最终因误食断肠草而牺牲。他的无私奉献精神被后人铭记，成为中国医药学的始祖。</p>
+            </div>
+            
+            <div class="subsection">
+                <h3>太行山的由来</h3>
+                <p>关于太行山名称的由来，当地有多种传说。一种说法是，古代有一位名叫"太"的勇士，为了保护当地百姓，与恶龙在山上搏斗了九天九夜，最终将恶龙杀死，但自己也英勇牺牲。为了纪念他，人们将这座山命名为"太行山"。</p>
+                <p>另一种说法是，太行山是由一位名叫"太行"的神仙所化。传说中，太行神仙为了阻挡洪水泛滥，用自己的身体化作了一座大山，保护了山下的百姓。</p>
+            </div>
+        </section>
+
+        <!-- 非遗文化 -->
+        <section class="section" id="intangibleHeritage">
+            <h2>非遗文化</h2>
+            <p>河南太行山地区拥有丰富的非物质文化遗产，这些文化遗产是当地人民智慧的结晶，也是中华民族传统文化的重要组成部分。目前，太行山区已有多项非物质文化遗产被列入国家级和省级保护名录。</p>
+            
+            <div class="culture-grid">
+                <div class="culture-card">
+                    <h4>林州剪纸</h4>
+                    <p>林州剪纸是河南太行山地区的传统民间艺术，已有数百年的历史。它以其构图严谨、造型生动、色彩鲜艳、剪工精细而闻名。剪纸内容多取材于当地的历史传说、民间故事、吉祥图案和日常生活场景。</p>
+                    <p>林州剪纸的代表作品有《愚公移山》、《女娲补天》、《年年有余》等。2008年，林州剪纸被列入国家级非物质文化遗产名录，目前已有多位剪纸艺人被认定为国家级和省级非遗传承人。</p>
+                </div>
+                
+                <div class="culture-card">
+                    <h4>豫剧</h4>
+                    <p>豫剧是河南的地方戏曲剧种，也是中国五大戏曲剧种之一，已有300多年的历史。在太行山地区，豫剧有着广泛的群众基础，许多乡村都有自己的豫剧团，每逢节日或重大活动，都会上演精彩的豫剧节目。</p>
+                    <p>太行山区的豫剧演出通常在露天舞台或农村祠堂进行，演出剧目多以历史故事、民间传说和现代生活为题材。其中，《穆桂英挂帅》、《花木兰》、《朝阳沟》等剧目在当地最受欢迎。</p>
+                </div>
+                
+                <div class="culture-card">
+                    <h4>朱仙镇木版年画</h4>
+                    <p>朱仙镇木版年画是中国四大木版年画之一，起源于北宋时期，已有1000多年的历史。这种年画以其构图饱满、线条粗犷、色彩鲜艳、造型夸张而著称，内容多以神话传说、历史故事、吉祥图案和民间生活为主。</p>
+                    <p>朱仙镇木版年画的制作工艺独特，采用手工刻板、手工印刷的方式，使用天然颜料，具有浓郁的地方特色。2006年，朱仙镇木版年画被列入国家级非物质文化遗产名录。</p>
+                </div>
+                
+                <div class="culture-card">
+                    <h4>少林功夫</h4>
+                    <p>虽然少林寺位于嵩山，但少林功夫在太行山地区也有着广泛的传播和影响。许多太行山区的武术学校和民间武馆都传承着少林功夫的精髓，吸引了众多武术爱好者前来学习和交流。</p>
+                    <p>太行山区的少林功夫传承历史悠久，形成了自己独特的风格。其中，焦作温县的太极拳更是闻名于世，2006年被列入国家级非物质文化遗产名录，2020年被列入人类非物质文化遗产代表作名录。</p>
+                </div>
+                
+                <div class="culture-card">
+                    <h4>民间社火</h4>
+                    <p>民间社火是太行山地区传统的群众性文化活动，通常在春节期间举行，已有数百年的历史。社火表演包括舞龙、舞狮、踩高跷、扭秧歌、划旱船、抬花轿等多种形式，场面热闹非凡，充分展现了当地人民的欢乐和喜庆。</p>
+                    <p>太行山区的社火表演具有浓郁的地方特色，不同地区的社火都有自己独特的节目和风格。其中，林州的"抬阁"、辉县的"背桩"、济源的"高抬火轿"等都是当地著名的社火节目。</p>
+                </div>
+                
+                <div class="culture-card">
+                    <h4>传统手工技艺</h4>
+                    <p>太行山地区还有许多传统手工技艺，如竹编、草编、陶艺、木雕、石雕、打铁等。这些手工技艺代代相传，不仅是当地人民的谋生手段，也是中华民族传统文化的重要载体。</p>
+                    <p>其中，林州的"石板房建筑技艺"、辉县的"黑陶制作技艺"、济源的"荆编技艺"等都是当地著名的传统手工技艺，2011年被列入河南省非物质文化遗产名录。</p>
+                </div>
+                
+                <div class="culture-card">
+                    <h4>太行民谚民谣</h4>
+                    <p>太行山区的民谚民谣是当地人民在长期的生产生活中创造的口头文学，内容涵盖了天文地理、农业生产、生活经验、道德规范等方面，具有浓郁的地方特色和生活气息。</p>
+                    <p>例如，"太行山上三件宝：花椒、柿子、核桃好"、"日出太行红似火，月上太行白如霜"等民谚，生动地描绘了太行山的自然景观和物产资源。这些民谚民谣不仅是当地文化的重要组成部分，也是研究太行山区历史文化的珍贵资料。</p>
+                </div>
+                
+                <div class="culture-card">
+                    <h4>传统节日习俗</h4>
+                    <p>太行山区的传统节日习俗丰富多彩，每个节日都有自己独特的庆祝方式和文化内涵。例如，春节期间要贴春联、放鞭炮、吃饺子、拜年；元宵节要赏花灯、猜灯谜、吃元宵；清明节要扫墓、踏青；端午节要吃粽子、赛龙舟；中秋节要赏月、吃月饼等。</p>
+                    <p>此外，太行山区还有一些独特的传统节日，如农历二月二的"龙抬头"、农历六月六的"晒衣节"、农历九月九的"重阳节"等，这些节日都有着悠久的历史和丰富的文化内涵。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 红色文化 -->
+        <section class="section" id="redCulture">
+            <h2>红色文化</h2>
+            <p>太行山是中国革命的重要根据地之一，拥有丰富的红色文化资源。在抗日战争和解放战争时期，太行山区的人民在中国共产党的领导下，进行了艰苦卓绝的斗争，为中国革命的胜利做出了重要贡献。</p>
+            
+            <div class="subsection">
+                <h3>红旗渠精神</h3>
+                <p>红旗渠是20世纪60年代林县人民在太行山悬崖峭壁上修建的大型水利工程，被誉为"人工天河"。在修建红旗渠的过程中，林县人民发扬了"自力更生、艰苦创业、团结协作、无私奉献"的红旗渠精神，创造了人间奇迹。</p>
+                <p>红旗渠工程于1960年2月开始动工，1969年7月全部建成，历时近10年。工程共削平了1250座山头，架设了151座渡槽，开凿了211个隧洞，修建了各种建筑物12408座，挖砌土石达2225万立方米。如果把这些土石垒筑成高2米、宽3米的墙，可以纵贯祖国南北，绕行北京，把广州与哈尔滨连接起来。</p>
+                <p>如今，红旗渠已经成为全国爱国主义教育示范基地、全国廉政教育基地和全国红色旅游经典景区，每年吸引大量游客前来参观学习，感受红旗渠精神的伟大力量。</p>
+            </div>
+            
+            <div class="subsection">
+                <h3>太行抗日根据地</h3>
+                <p>在抗日战争时期，八路军一二九师在刘伯承、邓小平的率领下，于1937年11月挺进太行山区，建立了太行抗日根据地。根据地军民同仇敌忾，与日本侵略者进行了艰苦卓绝的斗争，为抗日战争的胜利做出了重要贡献。</p>
+                <p>太行抗日根据地是中国共产党在华北地区建立的第一个敌后抗日根据地，它不仅是华北抗日战争的指挥中心，也是全国抗日战争的重要战略支点。在八年抗战中，太行抗日根据地军民共作战3万余次，歼灭日伪军42万余人，为全国抗日战争的胜利做出了巨大牺牲和贡献。</p>
+                <div class="highlight">
+                    <h4>相关景点</h4>
+                    <p>位于河南林州的八路军一二九师司令部旧址、山西武乡的八路军太行纪念馆、河北涉县的八路军一二九师陈列馆等都是太行抗日根据地的重要纪念地。这些景点保存了大量珍贵的历史文物和照片，生动地再现了太行军民抗击日本侵略者的英勇事迹。</p>
+                </div>
+            </div>
+            
+            <div class="subsection">
+                <h3>革命英雄人物</h3>
+                <p>太行山区涌现出了许多革命英雄人物，他们为了民族独立和人民解放，不惜牺牲自己的生命，他们的事迹和精神永远激励着后人。</p>
+                <div class="hero-grid">
+                    <div class="hero-card">
+                        <h4>左权</h4>
+                        <p>左权是八路军的高级将领，曾任八路军副参谋长。1942年5月，在日军对太行抗日根据地的"扫荡"中，左权为了掩护中共中央北方局和八路军总部机关突围，不幸壮烈牺牲，年仅37岁。他是抗日战争中八路军牺牲的最高将领。</p>
+                    </div>
+                    <div class="hero-card">
+                        <h4>刘志丹</h4>
+                        <p>刘志丹是中国工农红军的高级将领，曾任红十五军团副军团长兼参谋长。1936年4月，在东征战役中，刘志丹率部进攻山西省中阳县三交镇时，不幸中弹牺牲，年仅33岁。他是陕北红军和革命根据地的主要创建人之一。</p>
+                    </div>
+                    <div class="hero-card">
+                        <h4>彭雪枫</h4>
+                        <p>彭雪枫是新四军的高级将领，曾任新四军第四师师长兼政委。1944年9月，在指挥部队进行河南夏邑县八里庄战斗时，彭雪枫不幸中弹牺牲，年仅37岁。他是抗日战争中新四军牺牲的最高将领之一。</p>
+                    </div>
+                    <div class="hero-card">
+                        <h4>狼牙山五壮士</h4>
+                        <p>1941年9月，在河北易县的狼牙山战斗中，八路军晋察冀军区第一军分区第一团第七连第六班的五位战士，为了掩护党政机关和群众转移，主动把敌人引上狼牙山棋盘陀峰顶绝路，在打完最后一颗子弹后，毅然跳下悬崖，其中三人壮烈牺牲，两人身负重伤。他们的事迹被誉为"狼牙山五壮士"精神。</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="subsection">
+                <h3>红色歌曲与文学</h3>
+                <p>太行山区的红色文化不仅体现在历史事件和革命遗址中，还体现在红色歌曲和文学作品中。许多著名的红色歌曲和文学作品都诞生于太行山区，如《在太行山上》、《歌唱二小放牛郎》、《李有才板话》等。</p>
+                <p>《在太行山上》是冼星海和桂涛声于1938年创作的一首抗日歌曲，歌曲以高亢的旋律和激昂的歌词，歌颂了太行军民抗击日本侵略者的英勇事迹，成为抗日战争时期中国人民的精神支柱之一。</p>
+                <p>《李有才板话》是赵树理于1943年创作的一部中篇小说，小说以太行山区的农村为背景，通过描写李有才等农民与地主阶级的斗争，生动地展现了太行山区农民的觉醒和革命斗争。这部小说被誉为"中国现代文学史上的经典之作"。</p>
+            </div>
+        </section>
+
+        <!-- 地质资源 -->
+        <section class="section" id="geologicalResources">
+            <h2>地质资源</h2>
+            <p>太行山是中国东部重要的山脉和地理分界线，拥有独特的地质景观和丰富的地质资源。太行山脉的形成可以追溯到距今约18亿年前的太古代，经过长期的地质演化，形成了今天我们看到的壮丽景观。</p>
+            
+            <div class="subsection">
+                <h3>地质演化历史</h3>
+                <p>太行山的地质演化历史非常悠久，大致可以分为以下几个阶段：</p>
+                <ul>
+                    <li><strong>太古代（约18亿年前）</strong>：太行山区开始形成原始的地壳，主要由变质岩组成。</li>
+                    <li><strong>元古代（约18亿年-5.4亿年前）</strong>：太行山区经历了多次构造运动和岩浆活动，形成了大量的沉积岩和岩浆岩。</li>
+                    <li><strong>古生代（约5.4亿年-2.5亿年前）</strong>：太行山区大部分时间处于海洋环境，沉积了大量的石灰岩、砂岩和页岩。</li>
+                    <li><strong>中生代（约2.5亿年-6500万年前）</strong>：太行山区开始抬升，逐渐形成陆地，同时经历了多次火山活动和岩浆侵入。</li>
+                    <li><strong>新生代（约6500万年前至今）</strong>：太行山区继续抬升，同时受到风化、侵蚀等外力作用，形成了今天我们看到的峡谷、峰林、溶洞等地质景观。</li>
+                </ul>
+            </div>
+            
+            <div class="subsection">
+                <h3>红石峡</h3>
+                <p>红石峡是云台山景区的标志性景点之一，以其独特的丹霞地貌而闻名。峡谷全长1500米，最宽处不过20米，最窄处不到5米，峡谷内红岩绝壁，瀑布溪流，构成了一幅美丽的自然画卷。</p>
+                <p>红石峡的岩石主要是距今约12亿年前形成的紫红色石英砂岩，这种岩石中含有丰富的铁元素，在长期的风化作用下，呈现出鲜艳的红色。峡谷内的瀑布景观也非常壮观，其中最著名的是"白龙瀑布"，落差达60余米，水流如白龙奔腾而下，气势磅礴。</p>
+                <p>红石峡的地质构造复杂，岩层清晰，是研究地质演化的天然博物馆。2004年，云台山被联合国教科文组织批准为世界地质公园，红石峡是其中最重要的组成部分之一。</p>
+            </div>
+            
+            <div class="subsection">
+                <h3>挂壁公路</h3>
+                <p>挂壁公路是太行山区特有的交通设施，也是人类改造自然的伟大壮举。这些公路开凿在悬崖峭壁上，如同一条条巨龙盘旋在山间。目前，太行山区共有7条挂壁公路，其中郭亮洞挂壁公路最为著名，被誉为"世界第九大奇迹"。</p>
+                <p>郭亮洞挂壁公路位于河南辉县的郭亮村，始建于1972年，1977年完工，历时5年。这条公路全长1300米，宽6米，高4米，共开凿了35个天窗，是郭亮村村民在没有现代化机械设备的情况下，用手工一锤一钎开凿出来的。</p>
+                <p>如今，郭亮洞挂壁公路已经成为著名的旅游景点，每年吸引大量游客前来参观。2005年，郭亮洞挂壁公路被评为"世界最险要十条路"之一，2009年被评为"新中国60大地标"之一。</p>
+            </div>
+            
+            <div class="subsection">
+                <h3>喀斯特地貌</h3>
+                <p>在太行山的南部地区，分布着广泛的喀斯特地貌，如溶洞、钟乳石、石笋、石柱等。这些地质景观不仅具有重要的科学研究价值，也是重要的旅游资源。</p>
+                <p>其中，河南焦作的云台山溶洞群、河南济源的五龙口溶洞群、山西长治的太行龙洞等都是太行山区著名的喀斯特地貌景点。太行龙洞是一个大型的石灰岩溶洞，洞内钟乳石、石笋、石柱等地质景观千姿百态，令人叹为观止。</p>
+                <p>喀斯特地貌的形成需要漫长的时间，通常需要几十万年甚至上百万年。在太行山区，由于石灰岩分布广泛，加上温暖湿润的气候条件，为喀斯特地貌的形成提供了有利条件。</p>
+            </div>
+            
+            <div class="subsection">
+                <h3>地质公园</h3>
+                <p>太行山地区拥有多个国家级和世界级地质公园，这些地质公园不仅保护了珍贵的地质遗迹，也为游客提供了了解地球演化历史的重要场所。</p>
+                <div class="geo-grid">
+                    <div class="geo-card">
+                        <h4>云台山世界地质公园</h4>
+                        <p>云台山世界地质公园位于河南焦作市，2004年被联合国教科文组织批准为世界地质公园。公园内拥有丰富的地质景观，如红石峡、潭瀑峡、泉瀑峡、茱萸峰、猕猴谷等，是研究华北地区地质演化历史的重要场所。</p>
+                    </div>
+                    <div class="geo-card">
+                        <h4>王屋山-黛眉山世界地质公园</h4>
+                        <p>王屋山-黛眉山世界地质公园位于河南济源市和洛阳市新安县，2006年被联合国教科文组织批准为世界地质公园。公园内拥有独特的地质景观，如王屋山的天坛峰、黛眉山的红岩嶂谷群、黄河小浪底水库等，是研究中国北方地质演化历史的重要场所。</p>
+                    </div>
+                    <div class="geo-card">
+                        <h4>林虑山国家地质公园</h4>
+                        <p>林虑山国家地质公园位于河南林州市，2001年被国土资源部批准为国家地质公园。公园内拥有独特的地质景观，如太行大峡谷、红旗渠、天平山等，是研究太行山地质演化历史的重要场所。</p>
+                    </div>
+                    <div class="geo-card">
+                        <h4>嶂石岩国家地质公园</h4>
+                        <p>嶂石岩国家地质公园位于河北赞皇县，2004年被国土资源部批准为国家地质公园。公园内拥有独特的嶂石岩地貌，这种地貌以赤壁丹崖、峰林峡谷为主要特征，是中国三大砂岩地貌（丹霞地貌、张家界地貌、嶂石岩地貌）之一。</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="subsection">
+                <h3>矿产资源</h3>
+                <p>太行山区拥有丰富的矿产资源，主要包括煤炭、铁矿、铜矿、铝土矿、石灰岩、大理石等。这些矿产资源不仅为当地的经济发展提供了重要支撑，也为国家的现代化建设做出了重要贡献。</p>
+                <p>其中，煤炭资源是太行山区最丰富的矿产资源之一，主要分布在山西、河北、河南等地。铁矿资源也非常丰富，主要分布在河北武安、河南安阳等地。铝土矿资源主要分布在山西阳泉、河南焦作等地，是中国重要的铝土矿基地之一。</p>
+                <p>在开发利用矿产资源的同时，太行山区也非常重视生态环境保护，采取了一系列措施减少矿产开发对环境的影响，实现了矿产资源开发与生态环境保护的协调发展。</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 太行山文化旅游. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 平滑滚动功能
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    // 计算滚动位置，考虑到导航栏的高度
+                    const offsetTop = targetElement.offsetTop - 100;
+                    
+                    // 平滑滚动
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                    
+                    // 更新导航高亮
+                    updateActiveNav(targetId);
+                }
+            });
+        });
+        
+        // 更新导航高亮
+        function updateActiveNav(targetId) {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector(`[href="${targetId}"]`).classList.add('active');
+        }
+        
+        // 监听滚动事件，更新导航高亮
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.section');
+            const scrollPosition = window.scrollY + 150;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                const sectionId = section.getAttribute('id');
+                
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    updateActiveNav(`#${sectionId}`);
+                }
+            });
+        });
+        
+        // 页面加载时初始化导航高亮
+        document.addEventListener('DOMContentLoaded', function() {
+            updateActiveNav('#localLegends');
+        });
+    </script>
+</body>
+</html>

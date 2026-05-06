@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>太行山文化旅游 - 旅游路线</title>
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav ul li {
+            margin: 0 0.8rem;
+        }
+
+        nav ul li a {
+            display: block;
+            padding: 1.2rem 1rem;
+            text-decoration: none;
+            color: #555;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: #667eea;
+            background-color: #f0f4ff;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #667eea;
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 2rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 3px solid #e3f2fd;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        /* 路线列表样式 */
+        .routes-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .route-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .route-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .route-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .route-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .route-image {
+            width: 100%;
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.4s ease;
+        }
+
+        .route-card:hover .route-image {
+            transform: scale(1.1);
+        }
+
+        .route-content {
+            padding: 2rem;
+        }
+
+        .route-title {
+            color: #667eea;
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            font-weight: bold;
+        }
+
+        .route-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .route-duration, .route-difficulty {
+            display: flex;
+            align-items: center;
+        }
+
+        .route-duration::before {
+            content: "⏱️";
+            margin-right: 0.5rem;
+        }
+
+        .route-difficulty::before {
+            content: "⚠️";
+            margin-right: 0.5rem;
+        }
+
+        .route-highlights {
+            margin-bottom: 1rem;
+        }
+
+        .route-highlights h4 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .route-highlights ul {
+            list-style: none;
+            color: #666;
+        }
+
+        .route-highlights li {
+            margin-bottom: 0.3rem;
+            padding-left: 1.2rem;
+            position: relative;
+        }
+
+        .route-highlights li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4ecdc4;
+            font-weight: bold;
+        }
+
+        .route-price {
+            color: #ff6b6b;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .view-details-btn {
+            display: block;
+            width: 100%;
+            padding: 0.8rem;
+            background-color: #667eea;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .view-details-btn:hover {
+            background-color: #5a6fd8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+        }
+
+        /* 路线详情模态框 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            overflow: auto;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2.5rem;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 800px;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close {
+            position: absolute;
+            right: 1.5rem;
+            top: 1.5rem;
+            font-size: 2.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: #666;
+            transition: all 0.3s ease;
+            line-height: 1;
+            width: 40px;
+            height: 40px;
+            text-align: center;
+            border-radius: 50%;
+        }
+
+        .close:hover {
+            color: #333;
+            background-color: #f0f0f0;
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-header .route-image {
+            height: 400px;
+            margin-bottom: 1.5rem;
+            border-radius: 12px;
+        }
+
+        .modal-header h3 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .modal-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .modal-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-section h4 {
+            color: #333;
+            margin-bottom: 0.8rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 0.3rem;
+        }
+
+        .modal-section p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .modal-section ul {
+            color: #666;
+            padding-left: 1.5rem;
+        }
+
+        .modal-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .itinerary-day {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+
+        .itinerary-day h5 {
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .itinerary-day p {
+            font-size: 0.95rem;
+        }
+
+        .modal-footer {
+            text-align: center;
+        }
+
+        .book-btn {
+            background-color: #4ecdc4;
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(78, 205, 196, 0.3);
+        }
+
+        .book-btn:hover {
+            background-color: #45b7aa;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(78, 205, 196, 0.4);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+
+            nav ul li {
+                margin: 0 0.2rem;
+            }
+
+            nav ul li a {
+                padding: 1rem 0.6rem;
+                font-size: 0.9rem;
+            }
+
+            .routes-list {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+                padding: 2rem;
+            }
+
+            .modal-body {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-header .route-image {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .route-content {
+                padding: 1.5rem;
+            }
+
+            .modal-content {
+                margin: 5% auto;
+                padding: 1.5rem;
+            }
+
+            .modal-header .route-image {
+                height: 250px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav ul li {
+                width: 100%;
+                text-align: center;
+            }
+
+            nav ul li a {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>太行山文化旅游</h1>
+        <p>探索太行之美，感受文化之韵</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="attractions.html">景点介绍</a></li>
+            <li><a href="culture.html">太行文化</a></li>
+            <li><a href="checkin.html">游客打卡</a></li>
+            <li><a href="routes.html">旅游路线</a></li>
+            <li><a href="restaurants.html">饭店推荐</a></li>
+            <li><a href="culture-products.html">文创产品</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h2>专题旅游路线</h2>
+        <div class="routes-list" id="routesList">
+            <!-- 动态生成路线卡片 -->
+        </div>
+    </div>
+
+    <!-- 路线详情模态框 -->
+    <div id="routeModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div class="modal-header" id="modalHeader">
+                <!-- 动态生成路线详情头部 -->
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- 动态生成路线详情内容 -->
+            </div>
+            <div class="modal-footer">
+                <button class="book-btn" onclick="bookRoute()">立即预订</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 旅游路线数据，根据景点介绍的路线更新
+        const routes = [
+            {
+                id: 1,
+                title: "新乡八里沟一日游",
+                duration: "1天",
+                difficulty: "简单",
+                price: "￥198/人",
+                highlights: ["天河大瀑布", "红石河", "桃花湾", "抱犊桥瀑布"],
+                image: "https://picsum.photos/seed/xinxiang-biligou-waterfall/800/400",
+                description: "精心设计的八里沟一日游路线，带您领略太行山的精华水景和自然风光。",
+                itinerary: [
+                    { day: 1, content: "入口→桃花湾（赏桃花湖、抱犊桥瀑布，1小时）→抱犊桥（0.5小时）→天河瀑布+水帘洞（核心景点，2小时，可体验竹筏30元/人）→红石河（海拔1500米，红岩碧水，1小时）→返回景区出口" }
+                ],
+                inclusions: ["景区门票", "景区内往返大巴车", "导游服务", "保险"],
+                bestTime: "春季（3月-5月）山花烂漫，夏季（6月-8月）气候凉爽",
+                tips: ["景区内部分路段坡度较大，徒步时要注意安全", "夏季做好防晒和防蚊虫措施", "景区内有猕猴，不要随意投喂和招惹"]
+            },
+            {
+                id: 2,
+                title: "焦作云台山经典3日游",
+                duration: "3天2晚",
+                difficulty: "中等",
+                price: "￥899/人",
+                highlights: ["红石峡", "茱萸峰", "潭瀑峡", "猕猴谷", "万善寺", "泉瀑峡"],
+                image: "https://picsum.photos/seed/jiaozuo-yuntai-hongshixia/800/400",
+                description: "深度体验云台山世界地质公园，游览所有核心景点，感受大自然的鬼斧神工。",
+                itinerary: [
+                    { day: 1, content: "抵达云台山→住宿岸上服务区→下午游玩红石峡（云台山王牌景点，有'盆景峡谷'美誉）" },
+                    { day: 2, content: "上午挑战茱萸峰→下午亲水游玩潭瀑峡→猕猴谷看表演" },
+                    { day: 3, content: "逛猕猴谷看太行猕猴→或去万善寺感受禅意→或去泉瀑峡寻找云台天瀑源头→返回" }
+                ],
+                inclusions: ["2晚住宿", "早餐", "景区门票", "景区交通车", "导游服务", "保险"],
+                bestTime: "4月-5月山花烂漫，9月-10月秋色绚烂",
+                tips: ["景区较大，建议乘坐观光车", "山底与山顶温差较大，需根据季节适当增减衣物", "红石峡路段较窄，注意安全"]
+            },
+            {
+                id: 3,
+                title: "安阳林虑山深度2日游",
+                duration: "2天1晚",
+                difficulty: "中等",
+                price: "￥599/人",
+                highlights: ["王相岩", "太行天路", "桃花谷", "石板岩镇", "红旗渠"],
+                image: "https://picsum.photos/seed/anyang-linlushan-tianlu/800/400",
+                description: "探索林虑山国家级风景名胜区，感受太行大峡谷的雄奇壮美和红旗渠的红色精神。",
+                itinerary: [
+                    { day: 1, content: "抵达林虑山→住宿石板岩镇→下午游玩王相岩（登悬空栈道、观筒梯，耗时约2.5小时）→晚上逛石板岩镇夜景" },
+                    { day: 2, content: "上午前往红旗渠（参观青年洞、红旗渠纪念馆，了解红色历史，耗时约3小时）→或上午游玩太行屋脊（体验玻璃栈道、高山滑索，耗时约3小时）→返程" }
+                ],
+                inclusions: ["1晚住宿", "早餐", "景点门票", "景交车", "导游服务", "保险"],
+                bestTime: "春季（3-5月）山花烂漫，秋季（10-11月）层林尽染",
+                tips: ["景区内部分路段地势险峻，游玩时需注意安全", "如需体验滑翔等极限运动，要选择正规机构", "乘坐公共交通前往景区时，需关注班车时间"]
+            },
+            {
+                id: 4,
+                title: "鹤壁云梦山文化一日游",
+                duration: "1天",
+                difficulty: "简单",
+                price: "￥158/人",
+                highlights: ["云梦大草原", "鬼谷祠", "水帘洞", "八卦城", "战国古军庠"],
+                image: "https://picsum.photos/seed/hebi-yunmengshan-caoyuan/800/400",
+                description: "探访中华第一古军校，了解鬼谷子文化，体验太行草原风光。",
+                itinerary: [
+                    { day: 1, content: "景区入口→乘观光车至云梦大草原（赏太行草原风光，体验骑马、射箭，约1小时）→步行至鬼谷祠（了解鬼谷子文化，参观战国古军庠，约1小时）→水帘洞（观天然溶洞与瀑布，约0.5小时）→八卦城（体验八卦文化，打卡拍照，约0.5小时）→沿步道下山或乘观光车返回出口" }
+                ],
+                inclusions: ["景区门票", "景区内部公交", "导游服务", "保险"],
+                bestTime: "每年4月至10月",
+                tips: ["建议穿登山鞋，携带防晒衣帽", "夏季需带驱蚊液", "部分山路陡峭，雨天慎行", "山顶有小卖部，但建议自备干粮和水"]
+            },
+            {
+                id: 5,
+                title: "南太行精华4日游",
+                duration: "4天3晚",
+                difficulty: "较难",
+                price: "￥1299/人",
+                highlights: ["八里沟", "云台山", "林虑山", "红石峡", "天河瀑布", "太行天路"],
+                image: "https://picsum.photos/seed/nantaihang-jinghua-landscape/800/400",
+                description: "全方位游览南太行四大核心景区，深度体验太行山的自然美景和人文历史。",
+                itinerary: [
+                    { day: 1, content: "抵达新乡→八里沟一日游→住宿辉县" },
+                    { day: 2, content: "前往云台山→游玩红石峡、潭瀑峡→住宿云台山" },
+                    { day: 3, content: "游玩云台山茱萸峰→前往林虑山→游玩太行天路→住宿石板岩镇" },
+                    { day: 4, content: "游玩王相岩→返程" }
+                ],
+                inclusions: ["3晚住宿", "早餐", "景点门票", "景交车", "区间交通", "导游服务", "保险"],
+                bestTime: "4月-10月",
+                tips: ["行程较紧凑，建议穿舒适的运动鞋", "山区温差大，带一件外套", "部分景区需要爬山，体力要求较高"]
+            },
+            {
+                id: 6,
+                title: "云台山休闲2日游",
+                duration: "2天1晚",
+                difficulty: "轻松",
+                price: "￥599/人",
+                highlights: ["红石峡", "茱萸峰", "潭瀑峡"],
+                image: "https://picsum.photos/seed/yuntaishan-xiuxian-landscape/800/400",
+                description: "悠闲游览云台山三大核心景点，适合家庭出游和休闲度假。",
+                itinerary: [
+                    { day: 1, content: "抵达云台山→住宿岸上服务区→下午游玩红石峡" },
+                    { day: 2, content: "上午游玩茱萸峰→下午游玩潭瀑峡→返程" }
+                ],
+                inclusions: ["1晚住宿", "早餐", "景区门票", "景区交通车", "导游服务", "保险"],
+                bestTime: "3月-11月",
+                tips: ["景区门票仅限本人使用", "在指定区域游览，勿进入未开放区域", "建议购买个人人身意外伤害保险"]
+            }
+        ];
+
+        // 当前选中的路线
+        let selectedRoute = null;
+
+        // 初始化页面
+        function init() {
+            renderRoutes();
+        }
+
+        // 渲染路线卡片
+        function renderRoutes() {
+            const routesList = document.getElementById('routesList');
+            routesList.innerHTML = routes.map(route => `
+                <div class="route-card" onclick="openModal(${route.id})">
+                    <div class="route-image" style="background-image: url('${route.image}');"></div>
+                    <div class="route-content">
+                        <div class="route-title">${route.title}</div>
+                        <div class="route-info">
+                            <div class="route-duration">${route.duration}</div>
+                            <div class="route-difficulty">${route.difficulty}</div>
+                        </div>
+                        <div class="route-price">${route.price}</div>
+                        <div class="route-highlights">
+                            <h4>精彩亮点</h4>
+                            <ul>
+                                ${route.highlights.map(highlight => `<li>${highlight}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <a href="#" class="view-details-btn" onclick="event.stopPropagation(); openModal(${route.id})")>查看详情</a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 打开路线详情模态框
+        function openModal(routeId) {
+            selectedRoute = routes.find(route => route.id === routeId);
+            if (!selectedRoute) return;
+
+            // 更新模态框内容
+            const modalHeader = document.getElementById('modalHeader');
+            modalHeader.innerHTML = `
+                <div class="route-image" style="background-image: url('${selectedRoute.image}');"></div>
+                <h3>${selectedRoute.title}</h3>
+                <div class="route-info">
+                    <div class="route-duration">${selectedRoute.duration}</div>
+                    <div class="route-difficulty">${selectedRoute.difficulty}</div>
+                </div>
+                <div class="route-price">${selectedRoute.price}</div>
+            `;
+
+            const modalBody = document.getElementById('modalBody');
+            modalBody.innerHTML = `
+                <div>
+                    <div class="modal-section">
+                        <h4>路线描述</h4>
+                        <p>${selectedRoute.description}</p>
+                    </div>
+                    <div class="modal-section">
+                        <h4>行程安排</h4>
+                        ${selectedRoute.itinerary.map(day => `
+                            <div class="itinerary-day">
+                                <h5>第${day.day}天</h5>
+                                <p>${day.content}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                <div>
+                    <div class="modal-section">
+                        <h4>费用包含</h4>
+                        <ul>
+                            ${selectedRoute.inclusions.map(item => `<li>${item}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="modal-section">
+                        <h4>最佳时间</h4>
+                        <p>${selectedRoute.bestTime}</p>
+                    </div>
+                    <div class="modal-section">
+                        <h4>出行小贴士</h4>
+                        <ul>
+                            ${selectedRoute.tips.map(tip => `<li>${tip}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+
+            // 显示模态框
+            document.getElementById('routeModal').style.display = 'block';
+        }
+
+        // 关闭模态框
+        function closeModal() {
+            document.getElementById('routeModal').style.display = 'none';
+            selectedRoute = null;
+        }
+
+        // 预订路线
+        function bookRoute() {
+            if (!selectedRoute) return;
+            alert(`您已成功预订 ${selectedRoute.title} 路线！我们将尽快与您联系确认。`);
+            closeModal();
+        }
+
+        // 点击模态框外部关闭
+        window.onclick = function(event) {
+            const modal = document.getElementById('routeModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
